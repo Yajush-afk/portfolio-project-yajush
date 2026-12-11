@@ -82,6 +82,8 @@ const { resume } = profile;
 
 <style>
   .social-panel {
+    --social-control-height: 2.75rem;
+    --social-control-radius: 0.6rem;
     margin-top: 1.4rem;
   }
 
@@ -93,7 +95,8 @@ const { resume } = profile;
   }
 
   .button {
-    min-height: 2.75rem;
+    min-height: var(--social-control-height);
+    border-radius: var(--social-control-radius);
     padding-inline: 0.7rem;
     font-family: inherit;
     line-height: 1.2;
