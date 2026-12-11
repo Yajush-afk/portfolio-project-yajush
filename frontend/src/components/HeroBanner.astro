@@ -1,6 +1,7 @@
 <div class="hero-banner" aria-hidden="true">
   <div class="sky"><div class="sky-disc"></div></div>
   <div class="clouds far"></div>
+  <div class="flock"><span></span><span></span><span></span></div>
   <div class="clouds near"></div>
 </div>
 
@@ -24,12 +25,28 @@
     position: absolute;
     inset: 0;
     background:
+      radial-gradient(circle at 5% 37%, #a6aff1 0.7px, transparent 1.2px),
+      radial-gradient(circle at 8% 11%, #e8eaff 0.7px, transparent 1.2px),
       radial-gradient(circle at 12% 22%, #f6dfa9 0.8px, transparent 1.4px),
+      radial-gradient(circle at 17% 53%, #a6aff1 0.8px, transparent 1.3px),
+      radial-gradient(circle at 20% 33%, #e8eaff 0.8px, transparent 1.3px),
+      radial-gradient(circle at 26% 14%, #a6aff1 0.8px, transparent 1.3px),
       radial-gradient(circle at 27% 45%, #c5ccff 1px, transparent 1.5px),
+      radial-gradient(circle at 32% 28%, #dddfff 0.7px, transparent 1.3px),
       radial-gradient(circle at 39% 15%, #e8eaff 0.8px, transparent 1.4px),
+      radial-gradient(circle at 42% 52%, #a6aff1 0.8px, transparent 1.3px),
+      radial-gradient(circle at 46% 38%, #c5ccff 0.7px, transparent 1.3px),
+      radial-gradient(circle at 51% 10%, #e8eaff 1px, transparent 1.5px),
       radial-gradient(circle at 55% 32%, #f6dfa9 1px, transparent 1.5px),
+      radial-gradient(circle at 60% 47%, #a6aff1 0.8px, transparent 1.3px),
+      radial-gradient(circle at 64% 19%, #c5ccff 0.8px, transparent 1.3px),
+      radial-gradient(circle at 69% 52%, #dddfff 0.7px, transparent 1.2px),
+      radial-gradient(circle at 77% 42%, #c5ccff 0.8px, transparent 1.3px),
       radial-gradient(circle at 83% 12%, #dddfff 0.9px, transparent 1.5px),
+      radial-gradient(circle at 86% 31%, #a6aff1 0.7px, transparent 1.2px),
+      radial-gradient(circle at 89% 53%, #c5ccff 0.7px, transparent 1.3px),
       radial-gradient(circle at 92% 38%, #e8eaff 0.8px, transparent 1.4px),
+      radial-gradient(circle at 96% 20%, #c5ccff 0.7px, transparent 1.2px),
       radial-gradient(ellipse 22% 57% at var(--sky-disc-x) var(--sky-disc-y), #6165a366, transparent);
   }
 
@@ -104,13 +121,70 @@
     background-position-x: var(--start);
   }
 
+  .flock {
+    display: none;
+  }
+
+  :global([data-theme='light']) .flock {
+    position: absolute;
+    top: 36%;
+    left: 42%;
+    display: block;
+    width: 4.25rem;
+    height: 1.1rem;
+  }
+
+  .flock span {
+    position: absolute;
+    width: 12px;
+    height: 6px;
+    background: #3c5368;
+    clip-path: polygon(
+      0 0, 17% 0, 17% 33%, 33% 33%, 33% 66%, 67% 66%, 67% 33%, 83% 33%,
+      83% 0, 100% 0, 100% 66%, 83% 66%, 83% 100%, 17% 100%, 17% 66%, 0 66%
+    );
+  }
+
+  .flock span:nth-child(2) {
+    top: 10px;
+    left: 24px;
+  }
+
+  .flock span:nth-child(3) {
+    top: 4px;
+    left: 51px;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .clouds {
       animation: drift var(--drift-duration) linear infinite;
     }
+
+    :global([data-theme='light']) .flock {
+      left: 0;
+      animation: fly-west 38s linear -15s infinite;
+    }
+
+    .flock span {
+      animation: flap 0.9s steps(1) infinite;
+    }
+
+    .flock span:nth-child(2) { animation-delay: -0.3s; }
+    .flock span:nth-child(3) { animation-delay: -0.6s; }
   }
 
   @keyframes drift {
     to { background-position-x: calc(var(--start) + var(--tile-width)); }
+  }
+
+  @keyframes fly-west {
+    from { transform: translateX(calc(100cqw + 1rem)); }
+    to { transform: translateX(calc(-100% - 1rem)); }
+  }
+
+  @keyframes flap {
+    30% { transform: scaleY(0.35); }
+    55% { transform: scaleY(-0.75); }
+    80% { transform: scaleY(0.35); }
   }
 </style>
