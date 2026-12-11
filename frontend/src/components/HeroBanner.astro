@@ -1,13 +1,13 @@
 <div class="hero-banner" aria-hidden="true">
-  <div class="night-sky"><div class="moon"></div></div>
+  <div class="sky"><div class="sky-disc"></div></div>
   <div class="clouds far"></div>
   <div class="clouds near"></div>
 </div>
 
 <style>
   .hero-banner {
-    --moon-x: 72%;
-    --moon-y: 30%;
+    --sky-disc-x: 72%;
+    --sky-disc-y: 30%;
     position: relative;
     width: 100cqw;
     height: clamp(12.5rem, 27vw, 20rem);
@@ -20,7 +20,7 @@
     background: linear-gradient(180deg, #9cc5e6, #d6eaf8 76%, var(--paper));
   }
 
-  .night-sky {
+  .sky {
     position: absolute;
     inset: 0;
     background:
@@ -30,13 +30,13 @@
       radial-gradient(circle at 55% 32%, #f6dfa9 1px, transparent 1.5px),
       radial-gradient(circle at 83% 12%, #dddfff 0.9px, transparent 1.5px),
       radial-gradient(circle at 92% 38%, #e8eaff 0.8px, transparent 1.4px),
-      radial-gradient(ellipse 22% 57% at var(--moon-x) var(--moon-y), #6165a366, transparent);
+      radial-gradient(ellipse 22% 57% at var(--sky-disc-x) var(--sky-disc-y), #6165a366, transparent);
   }
 
-  .moon {
+  .sky-disc {
     position: absolute;
-    top: var(--moon-y);
-    left: var(--moon-x);
+    top: var(--sky-disc-y);
+    left: var(--sky-disc-x);
     width: clamp(2rem, 4.5vw, 4rem);
     aspect-ratio: 1;
     transform: translate(-50%, -50%);
@@ -53,8 +53,12 @@
     );
   }
 
-  :global([data-theme='light']) .night-sky {
-    display: none;
+  :global([data-theme='light']) .sky {
+    background: radial-gradient(ellipse 19% 51% at var(--sky-disc-x) var(--sky-disc-y), #ffe8b780, transparent);
+  }
+
+  :global([data-theme='light']) .sky-disc {
+    background: linear-gradient(#fff3ba 54%, #ffdd8d 54% 82%, #f6c975 82%);
   }
 
   .hero-banner::after {
