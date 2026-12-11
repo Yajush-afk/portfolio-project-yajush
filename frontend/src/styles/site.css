@@ -41,9 +41,13 @@ p {
   margin: 0;
 }
 
-:is(h1, h2, h3, h4, h5, h6) {
+h1,
+.section-heading {
   font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 400;
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
   line-height: 1.2;
 }
 

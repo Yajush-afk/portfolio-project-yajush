@@ -4,7 +4,7 @@ import { profile } from '../data/portfolio';
 import { projects } from '../data/projects';
 ---
 <section id="work" aria-labelledby="work-heading">
-  <h2 id="work-heading">Selected Work</h2>
+  <h2 id="work-heading" class="section-heading">Selected Work</h2>
   <ul class="work-list" role="list">
     {projects.map(({ name, description, source, action, role, image }) => (
       <li class:list={['project', { 'has-image': image }]}>
