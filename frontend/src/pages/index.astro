@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import headshot from '../assets/headshot.png';
 import GitHubActivity from '../components/GitHubActivity.astro';
-import { contributions, profile, profileLinks, projects } from '../data/portfolio';
+import SelectedWork from '../components/SelectedWork.astro';
+import { contributions, profile, profileLinks } from '../data/portfolio';
 import '../styles/site.css';
 
 const email = `mailto:${profile.email}`;
@@ -65,21 +66,7 @@ const email = `mailto:${profile.email}`;
         <GitHubActivity />
       </section>
 
-      <section id="work" aria-labelledby="work-heading">
-        <h2 id="work-heading">Selected Work</h2>
-        <ul class="entries" role="list">
-          {projects.map(({ name, description, href, image }) => (
-            <li class="entry">
-              <div>
-                <h3>{name}</h3>
-                <p>{description}</p>
-                <a href={href} aria-label={`Source for ${name}`}>View source</a>
-              </div>
-              {image && <img {...image} loading="lazy" decoding="async" />}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <SelectedWork />
 
       <section id="open-source" aria-labelledby="open-source-heading">
         <h2 id="open-source-heading">Open Source</h2>

@@ -282,23 +282,7 @@ main > section + section {
   border-top: 1px solid var(--line);
 }
 
-.entry img {
-  display: block;
-  width: 100%;
-  max-width: 9rem;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 0.3rem;
-}
-
 .entry a {
   display: inline-block;
   margin-top: 0.35rem;
-}
-
-@media (min-width: 36rem) {
-  .entry:has(img) {
-    grid-template-columns: minmax(0, 1fr) 9rem;
-    align-items: start;
-  }
 }
