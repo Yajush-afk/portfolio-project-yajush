@@ -1,17 +1,91 @@
 ---
-const name = 'Yajush Srivastava';
+import { contributions, profile, profileLinks, projects } from '../data/portfolio';
+import '../styles/site.css';
+
+const email = `mailto:${profile.email}`;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Yajush Srivastava’s portfolio." />
-    <title>{name}</title>
+    <meta name="description" content={profile.intro} />
+    <link rel="canonical" href={Astro.site} />
+    <title>{profile.name} · Portfolio</title>
   </head>
   <body>
-    <main>
-      <h1>{name}</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a href="/">{profile.name}</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#open-source">Open Source</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="home">
+        <div class="hero-intro">
+          <div>
+            <h1 id="home">{profile.name}</h1>
+            <p>{profile.focus}</p>
+            <p>{profile.intro}</p>
+          </div>
+          <img class="portrait" src={profile.portrait} alt="" width="1024" height="1024" />
+        </div>
+        <nav class="profile-links" aria-label="Profile links">
+          {profileLinks.map(({ label, href }) => <a href={href}>{label}</a>)}
+          <a href={email}>Email</a>
+        </nav>
+        <section class="activity" aria-labelledby="activity-heading">
+          <h2 id="activity-heading">GitHub activity</h2>
+          <p><a href={`${profile.github}#js-contribution-activity`}>View contribution activity on GitHub</a></p>
+        </section>
+      </section>
+
+      <section id="work" aria-labelledby="work-heading">
+        <h2 id="work-heading">Selected Work</h2>
+        <ul class="entries" role="list">
+          {projects.map(({ name, description, href, image }) => (
+            <li class="entry">
+              <div>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <a href={href} aria-label={`Source for ${name}`}>View source</a>
+              </div>
+              {image && <img {...image} loading="lazy" decoding="async" />}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="open-source" aria-labelledby="open-source-heading">
+        <h2 id="open-source-heading">Open Source</h2>
+        <ul class="entries" role="list">
+          {contributions.map(({ name, description, href, linkLabel }) => (
+            <li class="entry">
+              <div>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <a href={href}>{linkLabel}</a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <p>I enjoy building tools that put ideas from machine learning and software engineering into practice.</p>
+        <p>{profile.education}</p>
+      </section>
     </main>
+
+    <footer id="contact" class="site-footer">
+      <span>{profile.name}</span>
+      <a href={email}>{profile.email}</a>
+    </footer>
   </body>
 </html>
