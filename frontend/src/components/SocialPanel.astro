@@ -37,8 +37,8 @@ const followerLabel = typeof followers === 'number'
         >
           {isGitHub ? (
             <>
-              <span class="github-label" aria-hidden="true"><SocialIcon name={icon} /> {label}</span>
-              <span class="github-count" data-github-count aria-hidden="true"></span>
+              <span class="button-label" aria-hidden="true"><SocialIcon name={icon} /> {label}</span>
+              <span class="button-alternate github-count" data-github-count aria-hidden="true"></span>
             </>
           ) : (
             <>
@@ -74,9 +74,9 @@ const followerLabel = typeof followers === 'number'
     <BookCallButton href={bookCall} opensCalendar={Boolean(bookingUrl)} />
 
     {resume ? (
-      <a class="button" href={resume.url} aria-haspopup="dialog" data-resume-trigger>
-        <SocialIcon name="resume" />
-        Resume
+      <a class="button resume-button" href={resume.url} aria-label="Resume" aria-haspopup="dialog" data-resume-trigger>
+        <span class="button-label" aria-hidden="true"><SocialIcon name="resume" /> Resume</span>
+        <span class="button-alternate" aria-hidden="true"><SocialIcon name="briefcase" /> Hire me?</span>
       </a>
     ) : (
       <button class="button" type="button" disabled title="Résumé not available yet">
@@ -191,33 +191,35 @@ const followerLabel = typeof followers === 'number'
     transform: translateY(0);
   }
 
-  [data-github-contributions] { position: relative; }
+  :is([data-github-contributions], .resume-button) { position: relative; }
 
-  .github-label {
+  .button-label, .button-alternate {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.45rem;
   }
 
-  .github-count {
+  .button-alternate {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
     opacity: 0;
     transform: translateY(0.25rem);
     pointer-events: none;
-    font-size: 0.8rem;
-    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
-  [data-github-count-ready]:is(:hover, :focus-visible) .github-label {
+  .github-count {
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :is([data-github-count-ready], .resume-button):is(:hover, :focus-visible) .button-label {
     opacity: 0;
     transform: translateY(-0.25rem);
   }
 
-  [data-github-count-ready]:is(:hover, :focus-visible) .github-count {
+  :is([data-github-count-ready], .resume-button):is(:hover, :focus-visible) .button-alternate {
     opacity: 1;
     transform: translateY(0);
   }
@@ -335,7 +337,7 @@ const followerLabel = typeof followers === 'number'
 
   @media (prefers-reduced-motion: no-preference) {
     .chevron { transition: transform 150ms ease; }
-    .x-labels > span, .github-label, .github-count { transition: opacity 140ms ease, transform 180ms ease; }
+    .x-labels > span, .button-label, .button-alternate { transition: opacity 140ms ease, transform 180ms ease; }
     .email-menu[open] .email-options { animation: email-menu-in 135ms ease-out; }
 
     @keyframes email-menu-in {
