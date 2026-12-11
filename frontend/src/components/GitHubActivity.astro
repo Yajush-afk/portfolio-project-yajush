@@ -144,10 +144,10 @@ const cells = days.map(({ date, count, level }, index) => {
     background: var(--line);
   }
 
-  .square[data-level='1'] { background: #17394e; }
-  .square[data-level='2'] { background: #235878; }
-  .square[data-level='3'] { background: #3489b4; }
-  .square[data-level='4'] { background: #83cff5; }
+  .square[data-level='1'] { background: var(--activity-level-1); }
+  .square[data-level='2'] { background: var(--activity-level-2); }
+  .square[data-level='3'] { background: var(--activity-level-3); }
+  .square[data-level='4'] { background: var(--activity-level-4); }
 
   .calendar .square:hover {
     outline: 1px solid var(--ink);
