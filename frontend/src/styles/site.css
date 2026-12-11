@@ -135,6 +135,7 @@ a {
 }
 
 .site-header .site-name {
+  gap: 0.5rem;
   color: var(--ink);
   font-weight: 650;
   letter-spacing: -0.02em;

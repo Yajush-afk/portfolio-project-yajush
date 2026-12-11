@@ -13,12 +13,17 @@ const email = `mailto:${profile.email}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={profile.intro} />
     <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{profile.name} · Portfolio</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="site-name" href="#home">Yajush<span class="visually-hidden"> · home</span></a>
+      <a class="site-name" href="#home">
+        <img src="/favicon.png" alt="" width="24" height="24" />
+        Yajush<span class="visually-hidden"> · home</span>
+      </a>
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#open-source">Open Source</a>
