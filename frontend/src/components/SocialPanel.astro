@@ -338,7 +338,7 @@ const followerLabel = typeof followers === 'number'
     font-weight: 650;
   }
 
-  .mail-action:is(:hover, :focus-visible) .mail-action-icon {
+  .mail-action:not([data-copy-email]):is(:hover, :focus-visible) .mail-action-icon {
     left: 0.65rem;
     transform: translate(0, -50%);
   }
@@ -351,6 +351,31 @@ const followerLabel = typeof followers === 'number'
 
   :is(.gmail, .outlook):is(:hover, :focus-visible) .mail-action-icon :global(svg) {
     opacity: 0;
+  }
+
+  .mail-action[data-copy-email]:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  [data-copy-email] .mail-action-icon {
+    position: static;
+    flex: none;
+    transform: none;
+  }
+
+  [data-copy-email] .mail-action-label {
+    max-width: 0;
+    margin-inline-start: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transform: none;
+  }
+
+  [data-copy-email]:is(:hover, :focus-visible) .mail-action-label {
+    max-width: 8rem;
+    margin-inline-start: 0.45rem;
   }
 
   .resume-dialog {
@@ -396,6 +421,9 @@ const followerLabel = typeof followers === 'number'
     .mail-action-icon :global(svg), .mail-app-logo { transition: opacity 160ms ease; }
     .mail-action-label { transition: opacity 140ms ease, transform 180ms ease; }
     .mail-action:is(:hover, :focus-visible) .mail-action-label { transition-delay: 35ms; }
+    [data-copy-email] .mail-action-label {
+      transition: max-width 180ms ease, margin-inline-start 180ms ease, opacity 140ms ease;
+    }
 
     @keyframes email-menu-in {
       from { opacity: 0; transform: translateY(-3px); }
