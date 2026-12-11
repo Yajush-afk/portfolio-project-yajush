@@ -7,128 +7,167 @@ const liveDays = await fetchContributionDays(profile.githubUsername).catch((erro
   console.warn('GitHub activity: using the saved snapshot.', error instanceof Error ? error.message : error);
   return null;
 });
-const days = liveDays ?? snapshot;
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Kolkata' });
+const yearStart = `${today.slice(0, 4)}-01-01`;
+const days = (liveDays ?? snapshot).filter(({ date }) => date >= yearStart && date <= today);
+const firstDay = days[0];
 
 const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
+const periodFormat = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const monthFormat = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
 const numberFormat = new Intl.NumberFormat('en');
-const start = new Date(days[0].date);
-const end = new Date(days[days.length - 1].date);
-const offset = start.getUTCDay();
+const offset = firstDay ? new Date(firstDay.date).getUTCDay() : 0;
 const weekCount = Math.ceil((days.length + offset) / 7);
 const total = days.reduce((sum, day) => sum + day.count, 0);
 const levels = [0, 1, 2, 3, 4];
 const cells = days.map(({ date, count, level }, index) => {
   const position = index + offset;
   const current = new Date(date);
+  const dayLabel = dateFormat.format(current);
+  const countLabel = `${numberFormat.format(count)} ${count === 1 ? 'contribution' : 'contributions'}`;
   return {
-    date,
+    count,
     level,
-    column: Math.floor(position / 7) + 2,
+    column: Math.floor(position / 7) + 1,
     row: position % 7 + 2,
-    title: `${dateFormat.format(current)}: ${numberFormat.format(count)} ${count === 1 ? 'contribution' : 'contributions'}`,
+    dayLabel,
+    countLabel,
     month: current.getUTCDate() === 1 ? monthFormat.format(current) : null,
   };
 });
 ---
-<section class="activity" aria-labelledby="activity-heading">
+<section class="activity" aria-labelledby="activity-heading" data-github-activity>
   <div class="activity-header">
     <h2 id="activity-heading" class="section-heading">GitHub activity</h2>
-    <a class="activity-link" href={`${profile.github}#js-contribution-activity`}>
-      View on GitHub <span aria-hidden="true">↗</span>
-    </a>
+    <p id="activity-total">
+      {firstDay ? `${numberFormat.format(total)} ${total === 1 ? 'contribution' : 'contributions'}` : 'Contribution data unavailable'}
+    </p>
   </div>
-  <p class="activity-summary" id="activity-summary">
-    <strong>{numberFormat.format(total)} {total === 1 ? 'contribution' : 'contributions'}</strong>
-    <span>{dateFormat.format(start)} – {dateFormat.format(end)}</span>
-  </p>
 
-  <div class="calendar-scroll" dir="rtl" tabindex="0" role="region" aria-label="Contribution calendar" aria-describedby="activity-summary">
-    <div class="calendar" dir="ltr" style={`--weeks: ${weekCount}`} aria-hidden="true">
-      <span class="day-label" style="grid-row: 3">Mon</span>
-      <span class="day-label" style="grid-row: 5">Wed</span>
-      <span class="day-label" style="grid-row: 7">Fri</span>
-      {cells.map(({ level, column, row, title, month }) => (
-        <>
-          {month && <span class="month-label" style={`grid-column: ${column}`}>{month}</span>}
-          <span class="square" data-level={level} style={`grid-area: ${row} / ${column}`} title={title}></span>
-        </>
-      ))}
+  {firstDay && (
+    <div class="calendar-layout" style={`--weeks: ${weekCount}`}>
+      <div class="weekday-labels" aria-hidden="true">
+        <span style="grid-row: 3">Mon</span>
+        <span style="grid-row: 5">Wed</span>
+        <span style="grid-row: 7">Fri</span>
+      </div>
+      <div class="calendar-scroll" dir="rtl" tabindex="0" role="region" aria-label="Contribution calendar" aria-describedby="activity-total activity-period">
+        <div class="calendar" dir="ltr" aria-hidden="true">
+          {cells.map(({ count, level, column, row, dayLabel, countLabel, month }, index) => (
+            <>
+              {month && <span class="month-label" style={`grid-column: ${column}`}>{month}</span>}
+              <span
+                class="square"
+                data-level={level}
+                data-day-index={index}
+                data-weekday={row - 2}
+                data-count={count}
+                data-date-label={dayLabel}
+                data-count-label={countLabel}
+                style={`grid-area: ${row} / ${column}`}
+                title={`${dayLabel}: ${countLabel}`}
+              ></span>
+            </>
+          ))}
+        </div>
+      </div>
     </div>
+  )}
+  <div class="activity-footer">
+    <p id="activity-period">
+      {periodFormat.format(new Date(yearStart))} – {periodFormat.format(new Date(today))}
+    </p>
+    {firstDay && (
+      <div class="legend" aria-hidden="true">
+        <span>Less</span>
+        {levels.map((level) => <span class="square" data-level={level}></span>)}
+        <span>More</span>
+      </div>
+    )}
   </div>
-  <div class="legend" aria-label="Color scale from fewer to more contributions">
-    <span>Less</span>
-    {levels.map((level) => <span class="square" data-level={level} aria-hidden="true"></span>)}
-    <span>More</span>
+  <span id="activity-keyboard-help" hidden>Use the arrow keys to explore contributions by day. Press Escape to dismiss the date and count.</span>
+  <span class="visually-hidden" role="status" data-day-announcement></span>
+  <div class="day-tooltip" aria-hidden="true" data-day-tooltip>
+    <span class="day-tooltip-count" data-tooltip-count></span>
+    <span class="day-tooltip-date" data-tooltip-date></span>
   </div>
 </section>
 
+<script>
+  import { initializeActivityTooltip } from '../lib/activity-tooltip';
+
+  document.querySelectorAll<HTMLElement>('[data-github-activity]').forEach(initializeActivityTooltip);
+</script>
+
 <style>
   .activity {
-    --cell: 0.625rem;
     margin-top: clamp(1.5rem, 4vw, 2rem);
-    padding: 0.65rem 1rem 0.8rem;
-    border: 1px solid var(--line);
-    border-radius: 0.55rem;
-    background: #f0f0e9;
+    padding-block: 0.85rem;
+    border-block: 1px solid var(--line);
   }
 
   .activity-header,
-  .activity-summary {
+  .activity-footer {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    column-gap: 0.65rem;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
   }
 
   .activity-header {
-    justify-content: space-between;
-    align-items: center;
+    margin-bottom: 0.8rem;
   }
 
   h2 {
     font-size: 0.95rem;
   }
 
-  .activity-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    min-height: 2.75rem;
-    font-size: 0.875rem;
-  }
-
-  .activity-summary {
-    margin-bottom: 0.7rem;
+  .activity-header p,
+  .activity-footer {
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
   }
 
-  .activity-summary strong {
-    color: var(--ink);
-    font-weight: 600;
+  .activity-footer {
+    margin-top: 0.55rem;
+  }
+
+  .calendar-layout {
+    --label-width: 1.65rem;
+    --cell-gap: 3px;
+    --scroll-padding: 2px;
+    --calendar-width: calc(100cqi - var(--label-width) - 2 * var(--scroll-padding));
+    --cell: max(0.5rem, calc((var(--calendar-width) + var(--cell-gap)) / var(--weeks) - var(--cell-gap)));
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: var(--label-width) minmax(0, 1fr);
   }
 
   .calendar-scroll {
     overflow-x: auto;
-    padding-bottom: 0.15rem;
+    padding: var(--scroll-padding);
   }
 
-  .calendar {
+  .calendar,
+  .weekday-labels {
     display: grid;
-    grid-template-columns: 1.65rem repeat(var(--weeks), var(--cell));
-    grid-template-rows: 0.9rem repeat(7, var(--cell));
-    gap: 2px;
-    width: max-content;
-    margin-inline: auto;
+    grid-template-rows: 0.95rem repeat(7, var(--cell));
+    gap: var(--cell-gap);
     color: var(--muted);
     font-size: 0.625rem;
     line-height: 1;
   }
 
-  .day-label {
-    grid-column: 1;
-    align-self: center;
+  .calendar {
+    grid-template-columns: repeat(var(--weeks), var(--cell));
+    width: max-content;
+  }
+
+  .weekday-labels {
+    align-items: center;
+    padding-top: var(--scroll-padding);
   }
 
   .month-label {
@@ -138,8 +177,8 @@ const cells = days.map(({ date, count, level }, index) => {
 
   .square {
     display: block;
-    width: var(--cell);
-    height: var(--cell);
+    width: 100%;
+    aspect-ratio: 1;
     border-radius: 2px;
     background: var(--line);
   }
@@ -149,7 +188,8 @@ const cells = days.map(({ date, count, level }, index) => {
   .square[data-level='3'] { background: var(--activity-level-3); }
   .square[data-level='4'] { background: var(--activity-level-4); }
 
-  .calendar .square:hover {
+  .calendar .square[data-active] {
+    z-index: 1;
     outline: 1px solid var(--ink);
     outline-offset: -1px;
   }
@@ -157,15 +197,52 @@ const cells = days.map(({ date, count, level }, index) => {
   .legend {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 0.2rem;
-    margin-top: 0.55rem;
-    color: var(--muted);
-    font-size: 0.675rem;
+    gap: 0.25rem;
+  }
+
+  .legend .square {
+    width: 0.55rem;
+  }
+
+  .day-tooltip {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 5;
+    display: grid;
+    gap: 0.125rem;
+    min-width: 9.5rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.4rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(var(--tooltip-x, 0px), var(--tooltip-y, 0px), 0);
+  }
+
+  .day-tooltip[data-visible] { opacity: 1; }
+  .day-tooltip-count { font-weight: 650; }
+  .day-tooltip-date { opacity: 0.8; }
+
+  .day-tooltip :global(.digit-slot) {
+    position: relative;
+    display: inline-grid;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+
+  .day-tooltip :global(.digit-outgoing) {
+    position: absolute;
+    inset: 0;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .activity-link span { transition: transform 150ms ease; }
-    .activity-link:is(:hover, :focus-visible) span { transform: translate(1px, -1px); }
+    .calendar .square { transition: scale 150ms ease; }
+    .calendar .square[data-active] { scale: 1.18; }
+    .day-tooltip { transition: opacity 110ms ease; }
+    .day-tooltip[data-moving] { transition: opacity 110ms ease, transform 85ms ease-out; }
   }
 </style>

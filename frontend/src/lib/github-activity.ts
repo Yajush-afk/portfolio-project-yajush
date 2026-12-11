@@ -43,5 +43,5 @@ export async function fetchContributionDays(username: string): Promise<Contribut
     throw new Error('GitHub did not return a complete year of contribution data');
   }
 
-  return days.slice(-365);
+  return days;
 }
