@@ -1,0 +1,45 @@
+---
+import { techStack } from '../data/tech-stack';
+---
+
+<section id="tech-stack" aria-labelledby="tech-stack-heading">
+  <h2 id="tech-stack-heading">Tech Stack</h2>
+  <ul role="list">
+    {techStack.map(({ name, path }) => (
+      <li>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d={path} />
+        </svg>
+        {name}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.825rem;
+  }
+
+  svg {
+    flex: none;
+    color: var(--accent);
+  }
+</style>

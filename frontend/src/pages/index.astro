@@ -4,6 +4,7 @@ import headshot from '../assets/headshot.png';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import SelectedWork from '../components/SelectedWork.astro';
 import SocialPanel from '../components/SocialPanel.astro';
+import TechStack from '../components/TechStack.astro';
 import { contributions, profile } from '../data/portfolio';
 import '../styles/site.css';
 
@@ -49,6 +50,7 @@ const email = `mailto:${profile.email}`;
       </section>
 
       <SelectedWork />
+      <TechStack />
 
       <section id="open-source" aria-labelledby="open-source-heading">
         <h2 id="open-source-heading">Open Source</h2>
