@@ -9,18 +9,20 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   font-family: 'Inter', system-ui, sans-serif;
   line-height: 1.6;
   color: var(--ink);
   background: var(--paper);
-  --paper: #f8f6f0;
-  --ink: #242722;
-  --muted: #525951;
-  --accent: #2c5478;
-  --accent-strong: #1c3e5c;
-  --accent-wash: #e7eef2;
-  --line: #d8d9d0;
+  --paper: #101114;
+  --surface: #1a1d23;
+  --ink: #f0f2f5;
+  --muted: #a8aeb9;
+  --accent: #92c8ee;
+  --accent-strong: #b8def6;
+  --accent-wash: #202c3a;
+  --accent-active: #293c50;
+  --line: #2b313b;
 }
 
 * {
@@ -198,7 +200,7 @@ main > section + section {
 }
 
 .button:active {
-  background: #d9e5ec;
+  background: var(--accent-active);
 }
 
 .site-footer {

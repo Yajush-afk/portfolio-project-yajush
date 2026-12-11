@@ -32,7 +32,7 @@ async function loadBookingPopup() {
   }
 
   const booking = window.Cal.ns[namespace];
-  booking('ui', { theme: 'light' });
+  booking('ui', { theme: 'dark' });
   return booking;
 }
 
@@ -58,7 +58,7 @@ export function initializeBookingButton(link: HTMLAnchorElement) {
         return booking;
       });
       const booking = await popup;
-      booking('modal', { calLink, config: { layout: 'month_view', theme: 'light' } });
+      booking('modal', { calLink, config: { layout: 'month_view', theme: 'dark' } });
     } catch {
       window.location.assign(link.href);
     } finally {
