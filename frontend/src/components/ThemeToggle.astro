@@ -10,9 +10,10 @@
 
 <style>
   button:not([hidden]) {
-    position: absolute;
-    inset-block-start: clamp(1rem, 3vw, 1.75rem);
-    inset-inline-end: 0;
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 3;
     display: grid;
     width: 2.75rem;
     height: 2.75rem;

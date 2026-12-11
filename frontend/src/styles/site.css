@@ -68,6 +68,12 @@ body {
   margin: 0 auto;
 }
 
+@media (max-width: 54rem) {
+  [data-theme] body {
+    padding-bottom: calc(2.75rem + env(safe-area-inset-bottom));
+  }
+}
+
 h1,
 h2,
 h3,
@@ -136,10 +142,6 @@ main {
 
 main > section + section {
   margin-top: clamp(2.25rem, 7vw, 3.5rem);
-}
-
-.hero {
-  position: relative;
 }
 
 .hero-banner {
