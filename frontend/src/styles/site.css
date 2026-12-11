@@ -24,8 +24,6 @@
   --accent-wash: #202c3a;
   --accent-active: #293c50;
   --line: #2b313b;
-  --banner-glow: #182f3c;
-  --banner-dot: #91bed0;
   --activity-level-1: #17394e;
   --activity-level-2: #235878;
   --activity-level-3: #3489b4;
@@ -47,8 +45,6 @@
   --accent-wash: #e8f0f6;
   --accent-active: #d8e7f1;
   --line: #d1dce5;
-  --banner-glow: #d3e6f2;
-  --banner-dot: #759fba;
   --activity-level-1: #adcfe2;
   --activity-level-2: #74abcd;
   --activity-level-3: #407fa9;
@@ -142,26 +138,6 @@ main {
 
 main > section + section {
   margin-top: clamp(2.25rem, 7vw, 3.5rem);
-}
-
-.hero-banner {
-  position: relative;
-  width: 100cqw;
-  height: clamp(12.5rem, 27vw, 20rem);
-  margin-inline: calc((100% - 100cqw) / 2);
-  overflow: hidden;
-  background: radial-gradient(ellipse at 67% -25%, var(--banner-glow), transparent 70%);
-}
-
-.hero-banner::before {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle, var(--banner-dot) 0.7px, transparent 1.1px) 0 0 / 5px 5px;
-  mask-image: radial-gradient(ellipse 80% 105% at 65% -12%, #000 2%, #0006 55%, transparent 99%);
-  opacity: 0.65;
-  content: '';
-  pointer-events: none;
 }
 
 .hero-focus {

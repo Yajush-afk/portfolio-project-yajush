@@ -1,0 +1,83 @@
+<div class="hero-banner" aria-hidden="true">
+  <div class="clouds far"></div>
+  <div class="clouds near"></div>
+</div>
+
+<style>
+  .hero-banner {
+    position: relative;
+    width: 100cqw;
+    height: clamp(12.5rem, 27vw, 20rem);
+    margin-inline: calc((100% - 100cqw) / 2);
+    overflow: hidden;
+    background: radial-gradient(ellipse at 67% -25%, #182f3c, transparent 70%);
+  }
+
+  .hero-banner::before {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #91bed0 0.7px, transparent 1.1px) 0 0 / 5px 5px;
+    mask-image: radial-gradient(ellipse 80% 105% at 65% -12%, #000 2%, #0006 55%, transparent 99%);
+    opacity: 0.65;
+    content: '';
+  }
+
+  .clouds {
+    display: none;
+  }
+
+  :global([data-theme='light']) .hero-banner {
+    background: linear-gradient(180deg, #9cc5e6, #d6eaf8 76%, var(--paper));
+  }
+
+  :global([data-theme='light']) .hero-banner::before {
+    content: none;
+  }
+
+  :global([data-theme='light']) .hero-banner::after {
+    position: absolute;
+    inset: 67% 0 0;
+    background: linear-gradient(transparent, var(--paper));
+    content: '';
+  }
+
+  :global([data-theme='light']) .clouds {
+    position: absolute;
+    inset-inline: 0;
+    display: block;
+    height: var(--tile-height);
+    background-repeat: repeat-x;
+    background-size: var(--tile-width) var(--tile-height);
+    image-rendering: pixelated;
+  }
+
+  :global([data-theme='light']) .far {
+    --tile-width: clamp(36rem, 66vw, 60rem);
+    --tile-height: calc(var(--tile-width) * 28 / 240);
+    --start: -7rem;
+    --drift-duration: 180s;
+    top: 11%;
+    background-image: url('../assets/pixel-clouds-far.png');
+    background-position-x: var(--start);
+  }
+
+  :global([data-theme='light']) .near {
+    --tile-width: clamp(42rem, 75vw, 70rem);
+    --tile-height: calc(var(--tile-width) * 53 / 280);
+    --start: -12rem;
+    --drift-duration: 128s;
+    bottom: 4%;
+    background-image: url('../assets/pixel-clouds-near.png');
+    background-position-x: var(--start);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-theme='light']) .clouds {
+      animation: drift var(--drift-duration) linear infinite;
+    }
+  }
+
+  @keyframes drift {
+    to { background-position-x: calc(var(--start) + var(--tile-width)); }
+  }
+</style>
