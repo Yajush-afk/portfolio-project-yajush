@@ -24,22 +24,33 @@ const followerLabel = typeof followers === 'number'
   <nav aria-label="Social and contact links">
     {profileLinks.map(({ label, href, icon }) => {
       const showCount = icon === 'x' && followerLabel;
+      const isGitHub = icon === 'github';
       return (
         <a
           class:list={['button', { 'x-follow-button': showCount }]}
           href={href}
           target="_blank"
           rel="noopener"
-          aria-label={showCount ? label : undefined}
+          aria-label={showCount || isGitHub ? label : undefined}
           aria-describedby={showCount ? 'x-follower-count' : undefined}
+          data-github-contributions={isGitHub ? '' : undefined}
         >
-          <SocialIcon name={icon} />
-          {showCount ? (
-            <span class="x-labels">
-              <span aria-hidden="true">{label}</span>
-              <span id="x-follower-count">{followerLabel}</span>
-            </span>
-          ) : label}
+          {isGitHub ? (
+            <>
+              <span class="github-label" aria-hidden="true"><SocialIcon name={icon} /> {label}</span>
+              <span class="github-count" data-github-count aria-hidden="true"></span>
+            </>
+          ) : (
+            <>
+              <SocialIcon name={icon} />
+              {showCount ? (
+                <span class="x-labels">
+                  <span aria-hidden="true">{label}</span>
+                  <span id="x-follower-count">{followerLabel}</span>
+                </span>
+              ) : label}
+            </>
+          )}
         </a>
       );
     })}
@@ -180,6 +191,37 @@ const followerLabel = typeof followers === 'number'
     transform: translateY(0);
   }
 
+  [data-github-contributions] { position: relative; }
+
+  .github-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .github-count {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: translateY(0.25rem);
+    pointer-events: none;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  [data-github-count-ready]:is(:hover, :focus-visible) .github-label {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+
+  [data-github-count-ready]:is(:hover, :focus-visible) .github-count {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
   .email-menu {
     position: relative;
   }
@@ -293,7 +335,7 @@ const followerLabel = typeof followers === 'number'
 
   @media (prefers-reduced-motion: no-preference) {
     .chevron { transition: transform 150ms ease; }
-    .x-labels > span { transition: opacity 140ms ease, transform 180ms ease; }
+    .x-labels > span, .github-label, .github-count { transition: opacity 140ms ease, transform 180ms ease; }
     .email-menu[open] .email-options { animation: email-menu-in 135ms ease-out; }
 
     @keyframes email-menu-in {

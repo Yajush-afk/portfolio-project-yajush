@@ -1,4 +1,13 @@
 export function initializeSocialPanel(panel: HTMLElement) {
+  const github = panel.querySelector<HTMLElement>('[data-github-contributions]');
+  const githubCount = github?.querySelector<HTMLElement>('[data-github-count]');
+  const activityTotal = document.getElementById('activity-total')?.textContent?.trim();
+  if (github && githubCount && activityTotal && /^[\d,]+ contributions?$/u.test(activityTotal)) {
+    githubCount.textContent = activityTotal;
+    github.setAttribute('data-github-count-ready', '');
+    github.setAttribute('aria-describedby', 'activity-total');
+  }
+
   const menu = panel.querySelector<HTMLDetailsElement>('[data-email-menu]');
   const summary = menu?.querySelector('summary');
   const options = menu?.querySelector<HTMLElement>('[data-email-options]');
