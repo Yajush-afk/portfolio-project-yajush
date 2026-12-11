@@ -142,7 +142,7 @@ main > section + section {
 
 .hero {
   --portrait-size: 10rem;
-  --portrait-overlap: calc(var(--portrait-size) * 0.4);
+  --portrait-overlap: calc(var(--portrait-size) * 0.65);
   --portrait-bottom: calc(clamp(12.5rem, 27vw, 20rem) + 4.5rem);
   --hero-banner-height: calc(var(--portrait-bottom) - var(--portrait-size) + var(--portrait-overlap));
 }
