@@ -1,12 +1,26 @@
+@import '@fontsource/instrument-serif/latin-400.css';
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
 :root {
   color-scheme: light;
-  font-family: system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   line-height: 1.6;
-  color: #232521;
-  background: #f8f7f3;
-  --muted: #50564e;
-  --accent: #29557a;
-  --line: #d9dcd4;
+  color: var(--ink);
+  background: var(--paper);
+  --paper: #f8f6f0;
+  --ink: #242722;
+  --muted: #525951;
+  --accent: #2c5478;
+  --accent-strong: #1c3e5c;
+  --accent-wash: #e7eef2;
+  --line: #d8d9d0;
 }
 
 * {
@@ -32,8 +46,10 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2rem, 6vw, 3rem);
-  letter-spacing: -0.04em;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.5rem, 8vw, 4.25rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
 }
 
 h2 {
@@ -58,7 +74,7 @@ a {
   position: absolute;
   inset: 0 auto auto 0;
   padding: 0.5rem;
-  background: white;
+  background: var(--paper);
   transform: translateY(-120%);
 }
 
@@ -136,7 +152,7 @@ main > section + section {
 
 .profile-links a:hover {
   border-color: var(--accent);
-  background: #edf1f2;
+  background: var(--accent-wash);
 }
 
 .activity,
