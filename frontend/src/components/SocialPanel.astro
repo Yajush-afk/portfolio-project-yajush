@@ -84,6 +84,13 @@ const { resume } = profile;
   .social-panel {
     --social-control-height: 2.75rem;
     --social-control-radius: 0.6rem;
+    --social-control-text: #f8f7f9;
+    --social-control-border: #34343a;
+    --social-control-hover-border: #505057;
+    --social-control-bg: linear-gradient(180deg, #29292e, #141416 70%, #0c0c0e);
+    --social-control-hover-bg: linear-gradient(180deg, #37373d, #202024 70%, #141417);
+    --social-control-active-bg: linear-gradient(180deg, #0a0a0c, #202024);
+    --social-control-shadow: inset 0 1px 0 rgb(255 255 255 / 11%), 0 2px 5px rgb(0 0 0 / 16%);
     margin-top: 1.4rem;
   }
 
@@ -103,14 +110,21 @@ const { resume } = profile;
     background: transparent;
   }
 
-  .button:hover,
-  .button:focus-visible,
-  .email-menu[open] summary {
-    background: var(--accent-wash);
+  nav .button {
+    background: var(--social-control-bg);
+    border-color: var(--social-control-border);
+    box-shadow: var(--social-control-shadow);
+    color: var(--social-control-text);
   }
 
-  .button:active:not(:disabled) {
-    background: #d9e5ec;
+  nav .button:not(:disabled):is(:hover, :focus-visible),
+  .email-menu[open] summary {
+    background: var(--social-control-hover-bg);
+    border-color: var(--social-control-hover-border);
+  }
+
+  nav .button:active:not(:disabled) {
+    background: var(--social-control-active-bg);
   }
 
   .button:disabled {
@@ -118,9 +132,9 @@ const { resume } = profile;
     cursor: default;
   }
 
-  .button:disabled:hover {
-    border-color: var(--line);
-    background: transparent;
+  nav .button:disabled:hover {
+    border-color: var(--social-control-border);
+    background: var(--social-control-bg);
   }
 
   .email-menu {
