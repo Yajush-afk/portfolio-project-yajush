@@ -85,14 +85,17 @@ const email = `mailto:${profile.email}`;
 
       <section id="about" aria-labelledby="about-heading">
         <h2 id="about-heading">About</h2>
-        <p>I enjoy building tools that put ideas from machine learning and software engineering into practice.</p>
-        <p>{profile.education}</p>
+        <p>I like building tools I can use myself, from a Git workflow that lives in the terminal to ways of checking what an AI summary got right.</p>
+        <p class="education">{profile.education}</p>
       </section>
     </main>
 
-    <footer id="contact" class="site-footer">
-      <span>{profile.name}</span>
-      <a href={email}>{profile.email}</a>
+    <footer id="contact" class="site-footer" aria-labelledby="contact-heading">
+      <div>
+        <h2 id="contact-heading">Get in touch</h2>
+        <p>{profile.name}</p>
+      </div>
+      <a class="button" href={email}>{profile.email}</a>
     </footer>
   </body>
 </html>

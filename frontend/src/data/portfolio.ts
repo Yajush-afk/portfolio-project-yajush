@@ -7,7 +7,7 @@ export const profile = {
   email: 'yajush24606@gmail.com',
   githubUsername,
   github: `https://github.com/${githubUsername}`,
-  education: 'B.Tech in Computer Science and Technology, MAIT (2024–2028)',
+  education: 'B.Tech in Computer Science and Technology, Maharaja Agrasen Institute of Technology (2024–2028)',
 };
 
 export const profileLinks = [
