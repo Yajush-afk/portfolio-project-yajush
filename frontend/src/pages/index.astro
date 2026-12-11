@@ -15,6 +15,7 @@ const email = `mailto:${profile.email}`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={profile.intro} />
+    <meta name="theme-color" content="#101114" />
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -22,39 +23,27 @@ const email = `mailto:${profile.email}`;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="site-name" href="#home">
-        <img src="/favicon.png" alt="" width="24" height="24" />
-        Yajush<span class="visually-hidden"> · home</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#open-source">Open Source</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
     <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="home">
-        <div class="hero-intro">
+        <div class="hero-banner">
           <div>
             <h1 id="home">{profile.name}</h1>
             <p class="hero-focus">{profile.focus}</p>
-            <p class="hero-bio">{profile.intro}</p>
           </div>
           <Image
             class="portrait"
             src={headshot}
             alt=""
-            width={160}
-            height={160}
-            widths={[96, 160, 192, 320]}
-            sizes="(max-width: 34rem) 5rem, 10rem"
+            width={128}
+            height={128}
+            widths={[80, 128, 160, 256]}
+            sizes="(max-width: 34rem) 5rem, 8rem"
             format="webp"
             loading="eager"
           />
         </div>
+        <p class="hero-bio">{profile.intro}</p>
+        <p class="hero-education">{profile.education}</p>
         <SocialPanel />
         <GitHubActivity />
       </section>
@@ -76,11 +65,6 @@ const email = `mailto:${profile.email}`;
         </ul>
       </section>
 
-      <section id="about" aria-labelledby="about-heading">
-        <h2 id="about-heading">About</h2>
-        <p>I like building tools I can use myself, from a Git workflow that lives in the terminal to ways of checking what an AI summary got right.</p>
-        <p class="education">{profile.education}</p>
-      </section>
     </main>
 
     <footer id="contact" class="site-footer" aria-labelledby="contact-heading">
