@@ -5,7 +5,8 @@ import SocialIcon from './SocialIcon.astro';
 const email = profile.email;
 const subject = 'Reaching out from your portfolio';
 const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
-const bookCall = `mailto:${email}?subject=${encodeURIComponent('Request a call')}`;
+const bookingUrl = profile.bookingUrl;
+const bookCall = bookingUrl ?? `mailto:${email}?subject=${encodeURIComponent('Request a call')}`;
 const gmail = new URL('https://mail.google.com/mail/');
 gmail.search = new URLSearchParams({ view: 'cm', fs: '1', to: email, su: subject }).toString();
 const outlook = new URL('https://outlook.office.com/mail/deeplink/compose');
@@ -37,7 +38,12 @@ const { resume } = profile;
       </div>
     </details>
 
-    <a class="button" href={bookCall} aria-label="Book a call by email">
+    <a
+      class="button"
+      href={bookCall}
+      aria-label={bookingUrl ? undefined : 'Book a call by email'}
+      data-cal-booking={bookingUrl ? '' : undefined}
+    >
       <SocialIcon name="calendar" />
       Book a call
     </a>
@@ -74,8 +80,10 @@ const { resume } = profile;
 </div>
 
 <script>
+  import { initializeBookingButton } from '../lib/booking-button';
   import { initializeSocialPanel } from '../lib/social-panel';
 
+  document.querySelectorAll<HTMLAnchorElement>('[data-cal-booking]').forEach(initializeBookingButton);
   document.querySelectorAll<HTMLElement>('[data-social-panel]').forEach(initializeSocialPanel);
 </script>
 

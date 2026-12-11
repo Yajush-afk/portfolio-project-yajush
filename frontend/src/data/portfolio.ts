@@ -1,4 +1,5 @@
 const githubUsername = 'Yajush-afk';
+const bookingUrl: string | null = 'https://cal.com/yajush-srivastava/intro-call';
 
 interface ResumeLink {
   url: string;
@@ -15,6 +16,7 @@ export const profile = {
   focus: 'Backend engineering and open source',
   intro: 'I build Python APIs and experiment with AI and local-first software.',
   email: 'yajush24606@gmail.com',
+  bookingUrl,
   resume,
   githubUsername,
   github: `https://github.com/${githubUsername}`,
