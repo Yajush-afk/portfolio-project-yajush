@@ -1,14 +1,14 @@
 ---
 import snapshot from '../data/github-activity.json';
 import { profile } from '../data/portfolio';
-import { fetchContributionDays } from '../lib/github-activity';
+import { contributionDateRange, fetchContributionDays } from '../lib/github-activity';
 
-const liveDays = await fetchContributionDays(profile.githubUsername).catch((error: unknown) => {
+const range = contributionDateRange();
+const { from: yearStart, to: today } = range;
+const liveDays = await fetchContributionDays(profile.githubUsername, range).catch((error: unknown) => {
   console.warn('GitHub activity: using the saved snapshot.', error instanceof Error ? error.message : error);
   return null;
 });
-const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Kolkata' });
-const yearStart = `${today.slice(0, 4)}-01-01`;
 const days = (liveDays ?? snapshot).filter(({ date }) => date >= yearStart && date <= today);
 const firstDay = days[0];
 

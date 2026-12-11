@@ -1,24 +1,4 @@
 [
-  {"date":"2025-12-12","level":0,"count":0},
-  {"date":"2025-12-13","level":0,"count":0},
-  {"date":"2025-12-14","level":0,"count":0},
-  {"date":"2025-12-15","level":0,"count":0},
-  {"date":"2025-12-16","level":0,"count":0},
-  {"date":"2025-12-17","level":0,"count":0},
-  {"date":"2025-12-18","level":0,"count":0},
-  {"date":"2025-12-19","level":0,"count":0},
-  {"date":"2025-12-20","level":0,"count":0},
-  {"date":"2025-12-21","level":0,"count":0},
-  {"date":"2025-12-22","level":0,"count":0},
-  {"date":"2025-12-23","level":0,"count":0},
-  {"date":"2025-12-24","level":0,"count":0},
-  {"date":"2025-12-25","level":0,"count":0},
-  {"date":"2025-12-26","level":0,"count":0},
-  {"date":"2025-12-27","level":0,"count":0},
-  {"date":"2025-12-28","level":0,"count":0},
-  {"date":"2025-12-29","level":0,"count":0},
-  {"date":"2025-12-30","level":0,"count":0},
-  {"date":"2025-12-31","level":1,"count":10},
   {"date":"2026-01-01","level":1,"count":6},
   {"date":"2026-01-02","level":1,"count":1},
   {"date":"2026-01-03","level":0,"count":0},
@@ -363,5 +343,6 @@
   {"date":"2026-12-08","level":0,"count":0},
   {"date":"2026-12-09","level":0,"count":0},
   {"date":"2026-12-10","level":0,"count":0},
-  {"date":"2026-12-11","level":0,"count":0}
+  {"date":"2026-12-11","level":0,"count":0},
+  {"date":"2026-12-12","level":2,"count":53}
 ]

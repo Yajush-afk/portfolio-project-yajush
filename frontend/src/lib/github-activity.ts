@@ -8,8 +8,19 @@ export interface ContributionDay {
 
 const dayMs = 86_400_000;
 
-export async function fetchContributionDays(username: string): Promise<ContributionDay[]> {
+interface ContributionDateRange {
+  from: string;
+  to: string;
+}
+
+export function contributionDateRange(): ContributionDateRange {
+  const to = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Kolkata' });
+  return { from: `${to.slice(0, 4)}-01-01`, to };
+}
+
+export async function fetchContributionDays(username: string, { from, to }: ContributionDateRange): Promise<ContributionDay[]> {
   const url = new URL(`/users/${encodeURIComponent(username)}/contributions`, 'https://github.com');
+  url.search = new URLSearchParams({ from, to }).toString();
   const response = await fetch(url, {
     headers: { 'Accept-Language': 'en-US' },
     signal: AbortSignal.timeout(5000),
@@ -23,7 +34,11 @@ export async function fetchContributionDays(username: string): Promise<Contribut
     label.text.trim(),
   ]));
 
-  const days = calendar.querySelectorAll('td.ContributionCalendar-day[data-date]').map((cell) => {
+  // GitHub can return the rest of the calendar year beyond the requested end date.
+  const days = calendar.querySelectorAll('td.ContributionCalendar-day[data-date]').filter((cell) => {
+    const date = cell.getAttribute('data-date') ?? '';
+    return date >= from && date <= to;
+  }).map((cell) => {
     const date = cell.getAttribute('data-date') ?? '';
     const level = cell.getAttribute('data-level') ?? '';
     const label = labels.get(cell.id) ?? '';
@@ -37,10 +52,11 @@ export async function fetchContributionDays(username: string): Promise<Contribut
     return { date, level: Number(level), count: count === 'No' ? 0 : Number(count.replaceAll(',', '')) };
   }).sort((left, right) => left.date.localeCompare(right.date));
 
-  if (days.length < 365 || days.length > 373 || days.some(({ date }, index) =>
+  const expectedDays = (Date.parse(to) - Date.parse(from)) / dayMs + 1;
+  if (days.length !== expectedDays || days.some(({ date }, index) =>
     index > 0 && Date.parse(date) - Date.parse(days[index - 1].date) !== dayMs
   )) {
-    throw new Error('GitHub did not return a complete year of contribution data');
+    throw new Error('GitHub did not return all requested contribution dates');
   }
 
   return days;
