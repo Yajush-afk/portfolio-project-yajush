@@ -11,14 +11,14 @@
     --sky-disc-y: 30%;
     position: relative;
     width: 100cqw;
-    height: clamp(12.5rem, 27vw, 20rem);
+    height: var(--hero-banner-height);
     margin-inline: calc((100% - 100cqw) / 2);
     overflow: hidden;
     background: linear-gradient(180deg, #10152e, #2a3263 62%, #192339 82%, var(--paper));
   }
 
   :global([data-theme='light']) .hero-banner {
-    background: linear-gradient(180deg, #9cc5e6, #d6eaf8 76%, var(--paper));
+    background: linear-gradient(180deg, #9cc5e6, #d6eaf8 84%, var(--paper));
   }
 
   .sky {
@@ -80,7 +80,7 @@
 
   .hero-banner::after {
     position: absolute;
-    inset: 67% 0 0;
+    inset: 82% 0 0;
     background: linear-gradient(transparent, var(--paper));
     content: '';
   }

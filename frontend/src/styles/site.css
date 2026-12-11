@@ -31,7 +31,7 @@
   --mail-gmail: #ff7974;
   --mail-outlook: #7abcf1;
   --popover-shadow: 0 8px 28px rgb(0 0 0 / 35%);
-  --portrait-shadow: 0 6px 22px rgb(0 0 0 / 30%);
+  --portrait-shadow: 0 5px 10px rgb(0 0 0 / 30%), 0 13px 30px rgb(0 0 0 / 40%);
 }
 
 :root[data-theme='light'] {
@@ -52,7 +52,7 @@
   --mail-gmail: #a7312b;
   --mail-outlook: #185f97;
   --popover-shadow: 0 8px 28px rgb(34 65 86 / 15%);
-  --portrait-shadow: 0 6px 22px rgb(34 65 86 / 16%);
+  --portrait-shadow: 0 5px 10px rgb(34 65 86 / 16%), 0 13px 30px rgb(34 65 86 / 22%);
 }
 
 * {
@@ -140,6 +140,13 @@ main > section + section {
   margin-top: clamp(2.25rem, 7vw, 3.5rem);
 }
 
+.hero {
+  --portrait-size: 10rem;
+  --portrait-overlap: calc(var(--portrait-size) * 0.4);
+  --portrait-bottom: calc(clamp(12.5rem, 27vw, 20rem) + 4.5rem);
+  --hero-banner-height: calc(var(--portrait-bottom) - var(--portrait-size) + var(--portrait-overlap));
+}
+
 .hero-focus {
   margin-top: 0.55rem;
   color: var(--accent-strong);
@@ -165,10 +172,11 @@ main > section + section {
 
 .portrait {
   position: relative;
+  z-index: 1;
   display: block;
-  width: 8rem;
+  width: var(--portrait-size);
   height: auto;
-  margin: -3.5rem 0 0.9rem;
+  margin: calc(0px - var(--portrait-overlap)) 0 0.9rem;
   border-radius: 0.85rem;
   border: 3px solid var(--paper);
   background: var(--surface);
@@ -201,9 +209,9 @@ main > section + section {
 }
 
 @media (max-width: 34rem) {
-  .portrait {
-    width: 6rem;
-    margin-top: -2.75rem;
+  .hero {
+    --portrait-size: 7.5rem;
+    --portrait-bottom: 15.75rem;
   }
 
   h1 {
