@@ -9,11 +9,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "update:github-activity": "node scripts/update-github-activity.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.1",
     "@fontsource/instrument-serif": "5.3.1",
-    "astro": "7.5.1"
+    "astro": "7.5.1",
+    "node-html-parser": "9.0.18"
   }
 }

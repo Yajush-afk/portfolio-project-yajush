@@ -21,3 +21,10 @@ npm run preview
 ```
 
 A static host should build from `frontend/` and publish `dist/` from that directory.
+
+## GitHub activity
+
+The hero calendar reads the public GitHub profile at build time and needs no API token.
+It uses the checked-in snapshot if GitHub is unavailable or changes the calendar markup.
+The visible date range reflects the data served. Refresh the fallback snapshot from
+`frontend/` with `npm run update:github-activity`.

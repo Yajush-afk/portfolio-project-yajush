@@ -1,9 +1,12 @@
+const githubUsername = 'Yajush-afk';
+
 export const profile = {
   name: 'Yajush Srivastava',
   focus: 'Backend engineering and open source',
   intro: 'I build Python APIs and experiment with AI and local-first software.',
   email: 'yajush24606@gmail.com',
-  github: 'https://github.com/Yajush-afk',
+  githubUsername,
+  github: `https://github.com/${githubUsername}`,
   education: 'B.Tech in Computer Science and Technology, MAIT (2024–2028)',
 };
 

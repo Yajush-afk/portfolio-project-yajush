@@ -1,0 +1,172 @@
+---
+import snapshot from '../data/github-activity.json';
+import { profile } from '../data/portfolio';
+import { fetchContributionDays } from '../lib/github-activity';
+
+const liveDays = await fetchContributionDays(profile.githubUsername).catch((error: unknown) => {
+  console.warn('GitHub activity: using the saved snapshot.', error instanceof Error ? error.message : error);
+  return null;
+});
+const days = liveDays ?? snapshot;
+
+const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
+const monthFormat = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
+const numberFormat = new Intl.NumberFormat('en');
+const start = new Date(days[0].date);
+const end = new Date(days[days.length - 1].date);
+const offset = start.getUTCDay();
+const weekCount = Math.ceil((days.length + offset) / 7);
+const total = days.reduce((sum, day) => sum + day.count, 0);
+const levels = [0, 1, 2, 3, 4];
+const cells = days.map(({ date, count, level }, index) => {
+  const position = index + offset;
+  const current = new Date(date);
+  return {
+    date,
+    level,
+    column: Math.floor(position / 7) + 2,
+    row: position % 7 + 2,
+    title: `${dateFormat.format(current)}: ${numberFormat.format(count)} ${count === 1 ? 'contribution' : 'contributions'}`,
+    month: current.getUTCDate() === 1 ? monthFormat.format(current) : null,
+  };
+});
+---
+<section class="activity" aria-labelledby="activity-heading">
+  <div class="activity-header">
+    <h2 id="activity-heading">GitHub activity</h2>
+    <a class="activity-link" href={`${profile.github}#js-contribution-activity`}>
+      View on GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <p class="activity-summary" id="activity-summary">
+    <strong>{numberFormat.format(total)} {total === 1 ? 'contribution' : 'contributions'}</strong>
+    <span>{dateFormat.format(start)} – {dateFormat.format(end)}</span>
+  </p>
+
+  <div class="calendar-scroll" dir="rtl" tabindex="0" role="region" aria-label="Contribution calendar" aria-describedby="activity-summary">
+    <div class="calendar" dir="ltr" style={`--weeks: ${weekCount}`} aria-hidden="true">
+      <span class="day-label" style="grid-row: 3">Mon</span>
+      <span class="day-label" style="grid-row: 5">Wed</span>
+      <span class="day-label" style="grid-row: 7">Fri</span>
+      {cells.map(({ level, column, row, title, month }) => (
+        <>
+          {month && <span class="month-label" style={`grid-column: ${column}`}>{month}</span>}
+          <span class="square" data-level={level} style={`grid-area: ${row} / ${column}`} title={title}></span>
+        </>
+      ))}
+    </div>
+  </div>
+  <div class="legend" aria-label="Color scale from fewer to more contributions">
+    <span>Less</span>
+    {levels.map((level) => <span class="square" data-level={level} aria-hidden="true"></span>)}
+    <span>More</span>
+  </div>
+</section>
+
+<style>
+  .activity {
+    --cell: 0.625rem;
+    margin-top: clamp(1.5rem, 4vw, 2rem);
+    padding: 0.65rem 1rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.55rem;
+    background: #f0f0e9;
+  }
+
+  .activity-header,
+  .activity-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.65rem;
+  }
+
+  .activity-header {
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .activity-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+  }
+
+  .activity-summary {
+    margin-bottom: 0.7rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .activity-summary strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .calendar-scroll {
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+  }
+
+  .calendar {
+    display: grid;
+    grid-template-columns: 1.65rem repeat(var(--weeks), var(--cell));
+    grid-template-rows: 0.9rem repeat(7, var(--cell));
+    gap: 2px;
+    width: max-content;
+    margin-inline: auto;
+    color: var(--muted);
+    font-size: 0.625rem;
+    line-height: 1;
+  }
+
+  .day-label {
+    grid-column: 1;
+    align-self: center;
+  }
+
+  .month-label {
+    grid-row: 1;
+    width: max-content;
+  }
+
+  .square {
+    display: block;
+    width: var(--cell);
+    height: var(--cell);
+    border-radius: 2px;
+    background: var(--line);
+  }
+
+  .square[data-level='1'] { background: #adcadc; }
+  .square[data-level='2'] { background: #729fbe; }
+  .square[data-level='3'] { background: #48799d; }
+  .square[data-level='4'] { background: var(--accent-strong); }
+
+  .calendar .square:hover {
+    outline: 1px solid var(--ink);
+    outline-offset: -1px;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.2rem;
+    margin-top: 0.55rem;
+    color: var(--muted);
+    font-size: 0.675rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .activity-link span { transition: transform 150ms ease; }
+    .activity-link:is(:hover, :focus-visible) span { transform: translate(1px, -1px); }
+  }
+</style>
