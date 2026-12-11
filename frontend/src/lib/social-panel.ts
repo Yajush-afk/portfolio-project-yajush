@@ -14,9 +14,9 @@ export function initializeSocialPanel(panel: HTMLElement) {
   const copy = menu?.querySelector<HTMLButtonElement>('[data-copy-email]');
   const label = summary?.querySelector<HTMLElement>('[data-email-label]');
   const status = panel.querySelector<HTMLElement>('[data-email-status]');
-  const copyTooltip = copy?.querySelector<HTMLElement>('.mail-tooltip');
+  const copyLabel = copy?.querySelector<HTMLElement>('.mail-action-label');
 
-  if (menu && summary && options && copy && label && status && copyTooltip) {
+  if (menu && summary && options && copy && label && status && copyLabel) {
     let resetLabel: number | undefined;
 
     const fitMenu = () => {
@@ -66,7 +66,7 @@ export function initializeSocialPanel(panel: HTMLElement) {
     if (navigator.clipboard) {
       copy.hidden = false;
       copy.addEventListener('click', async () => {
-        copyTooltip.textContent = 'Copy email address';
+        copyLabel.textContent = 'Copy';
         try {
           await navigator.clipboard.writeText(copy.dataset.copyEmail ?? '');
           label.textContent = 'Copied';
@@ -78,7 +78,7 @@ export function initializeSocialPanel(panel: HTMLElement) {
             status.textContent = '';
           }, 2200);
         } catch {
-          copyTooltip.textContent = 'Couldn’t copy address';
+          copyLabel.textContent = 'Couldn’t copy';
           status.textContent = 'Could not copy the email address.';
         }
       });

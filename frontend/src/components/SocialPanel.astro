@@ -64,20 +64,26 @@ const followerLabel = typeof followers === 'number'
       </summary>
       <div class="email-options" data-email-options>
         <button class="mail-action" type="button" data-copy-email={email} aria-label="Copy email address" hidden>
-          <SocialIcon name="copy" />
-          <span class="mail-tooltip" aria-hidden="true">Copy email address</span>
+          <span class="mail-action-icon" aria-hidden="true"><SocialIcon name="copy" /></span>
+          <span class="mail-action-label" aria-hidden="true">Copy</span>
         </button>
         <a class="mail-action gmail" href={gmail.href} target="_blank" rel="noopener" aria-label="Open in Gmail">
-          <MailProviderIcon provider="gmail" />
-          <span class="mail-tooltip" aria-hidden="true">Gmail</span>
+          <span class="mail-action-icon" aria-hidden="true">
+            <MailProviderIcon provider="gmail" />
+            <img class="mail-app-logo" src="/icons/gmail-color.svg" alt="" width="22" height="22" />
+          </span>
+          <span class="mail-action-label" aria-hidden="true">Open in <strong>Gmail</strong></span>
         </a>
         <a class="mail-action outlook" href={outlook.href} target="_blank" rel="noopener" aria-label="Open in Outlook">
-          <MailProviderIcon provider="outlook" />
-          <span class="mail-tooltip" aria-hidden="true">Outlook</span>
+          <span class="mail-action-icon" aria-hidden="true">
+            <MailProviderIcon provider="outlook" />
+            <img class="mail-app-logo" src="/icons/outlook-color.svg" alt="" width="22" height="22" />
+          </span>
+          <span class="mail-action-label" aria-hidden="true">Open in <strong>Outlook</strong></span>
         </a>
         <a class="mail-action" href={mailto} aria-label="Open in mail app">
-          <SocialIcon name="email" />
-          <span class="mail-tooltip" aria-hidden="true">Open in mail app</span>
+          <span class="mail-action-icon" aria-hidden="true"><SocialIcon name="email" /></span>
+          <span class="mail-action-label" aria-hidden="true">Open in mail app</span>
         </a>
       </div>
     </details>
@@ -268,8 +274,8 @@ const followerLabel = typeof followers === 'number'
     z-index: 4;
     top: calc(100% + 0.35rem);
     left: var(--menu-shift, 0px);
-    display: flex;
-    width: max-content;
+    display: grid;
+    width: min(11.25rem, calc(100vw - 1rem));
     gap: 0.2rem;
     padding: 0.25rem;
     border: 1px solid var(--line);
@@ -282,7 +288,7 @@ const followerLabel = typeof followers === 'number'
     position: relative;
     display: grid;
     place-items: center;
-    width: var(--social-control-height);
+    width: 100%;
     height: var(--social-control-height);
     padding: 0;
     border: 0;
@@ -301,35 +307,50 @@ const followerLabel = typeof followers === 'number'
   .gmail { --provider-color: #b72824; }
   .outlook { --provider-color: #0067b8; }
 
-  .mail-tooltip {
+  .mail-action-icon {
     position: absolute;
-    z-index: 1;
-    bottom: calc(100% + 0.25rem);
+    top: 50%;
     left: 50%;
-    padding: 0.2rem 0.4rem;
-    border-radius: 0.25rem;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 0.75rem;
-    white-space: nowrap;
-    transform: translateX(-50%);
-    visibility: hidden;
-    pointer-events: none;
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    transform: translate(-50%, -50%);
   }
 
-  .mail-action:first-child .mail-tooltip {
-    left: 0;
-    transform: none;
+  .mail-app-logo {
+    position: absolute;
+    object-fit: contain;
+    opacity: 0;
   }
 
-  .mail-action:last-child .mail-tooltip {
-    right: 0;
-    left: auto;
-    transform: none;
+  .mail-action-label {
+    justify-self: start;
+    margin-inline-start: 2.65rem;
+    color: var(--ink);
+    font-size: 0.85rem;
+    opacity: 0;
+    transform: translateX(0.25rem);
   }
 
-  .mail-action:is(:hover, :focus-visible) .mail-tooltip {
-    visibility: visible;
+  .mail-action-label strong {
+    color: var(--provider-color);
+    font-weight: 650;
+  }
+
+  .mail-action:is(:hover, :focus-visible) .mail-action-icon {
+    left: 0.65rem;
+    transform: translate(0, -50%);
+  }
+
+  .mail-action:is(:hover, :focus-visible) .mail-action-label,
+  .mail-action:is(:hover, :focus-visible) .mail-app-logo {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  :is(.gmail, .outlook):is(:hover, :focus-visible) .mail-action-icon :global(svg) {
+    opacity: 0;
   }
 
   .resume-dialog {
@@ -371,13 +392,10 @@ const followerLabel = typeof followers === 'number'
     .chevron { transition: transform 150ms ease; }
     .x-labels > span, .button-label, .button-alternate { transition: opacity 140ms ease, transform 180ms ease; }
     .email-menu[open] .email-options { animation: email-menu-in 135ms ease-out; }
-    .mail-action:hover :global(svg) { animation: mail-icon-shake 230ms ease-out; }
-
-    @keyframes mail-icon-shake {
-      25% { transform: rotate(-7deg); }
-      50% { transform: rotate(5deg); }
-      75% { transform: rotate(-3deg); }
-    }
+    .mail-action-icon { transition: left 200ms ease, transform 200ms ease; }
+    .mail-action-icon :global(svg), .mail-app-logo { transition: opacity 160ms ease; }
+    .mail-action-label { transition: opacity 140ms ease, transform 180ms ease; }
+    .mail-action:is(:hover, :focus-visible) .mail-action-label { transition-delay: 35ms; }
 
     @keyframes email-menu-in {
       from { opacity: 0; transform: translateY(-3px); }
