@@ -9,6 +9,7 @@
 }
 
 :root {
+  container-type: inline-size;
   color-scheme: dark;
   font-family: 'Inter', system-ui, sans-serif;
   line-height: 1.6;
@@ -97,7 +98,7 @@ a {
 }
 
 main {
-  padding-block: clamp(2.5rem, 8vw, 4.5rem);
+  padding-bottom: clamp(2.5rem, 8vw, 4.5rem);
 }
 
 main > section + section {
@@ -106,27 +107,20 @@ main > section + section {
 
 .hero-banner {
   position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(0.7rem, 3vw, 2rem);
-  min-height: 13rem;
-  padding: clamp(1rem, 5vw, 2.5rem);
+  width: 100cqw;
+  height: clamp(12.5rem, 27vw, 20rem);
+  margin-inline: calc((100% - 100cqw) / 2);
   overflow: hidden;
-  border: 1px solid #334356;
-  border-radius: 0.85rem;
-  background:
-    radial-gradient(ellipse at 91% 5%, #2b4f72 0%, transparent 63%),
-    linear-gradient(122deg, #111720 17%, #1a283c);
+  background: radial-gradient(ellipse at 67% -25%, #182f3c, transparent 70%);
 }
 
 .hero-banner::before {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  background: radial-gradient(circle, rgb(173 210 239 / 35%) 0.7px, transparent 1px) 0 0 / 6px 6px;
-  mask-image: linear-gradient(108deg, transparent 32%, #000 88%);
+  background:
+    radial-gradient(circle, #91bed0 0.7px, transparent 1.1px) 0 0 / 5px 5px;
+  mask-image: radial-gradient(ellipse 80% 105% at 65% -12%, #000 2%, #0006 55%, transparent 99%);
+  opacity: 0.65;
   content: '';
   pointer-events: none;
 }
@@ -155,11 +149,14 @@ main > section + section {
 }
 
 .portrait {
+  position: relative;
   display: block;
   width: 8rem;
   height: auto;
-  border-radius: 0.65rem;
-  border: 1px solid rgb(238 244 251 / 30%);
+  margin: -3.5rem 0 0.9rem;
+  border-radius: 0.85rem;
+  border: 3px solid var(--paper);
+  background: var(--surface);
   box-shadow: 0 6px 22px rgb(0 0 0 / 30%);
 }
 
@@ -189,12 +186,9 @@ main > section + section {
 }
 
 @media (max-width: 34rem) {
-  .hero-banner {
-    min-height: 10rem;
-  }
-
   .portrait {
-    width: 5rem;
+    width: 6rem;
+    margin-top: -2.75rem;
   }
 
   h1 {
