@@ -1,5 +1,5 @@
 const githubUsername = 'Yajush-afk';
-const bookingUrl: string | null = 'https://cal.com/yajush-srivastava/intro-call';
+const bookingUrl: string | null = 'https://cal.com/yajush-meets/intro-call';
 
 interface ResumeLink {
   url: string;
