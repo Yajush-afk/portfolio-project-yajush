@@ -1,22 +1,60 @@
 <div class="hero-banner" aria-hidden="true">
+  <div class="night-sky"><div class="moon"></div></div>
   <div class="clouds far"></div>
   <div class="clouds near"></div>
 </div>
 
 <style>
   .hero-banner {
+    --moon-x: 72%;
+    --moon-y: 30%;
     position: relative;
     width: 100cqw;
     height: clamp(12.5rem, 27vw, 20rem);
     margin-inline: calc((100% - 100cqw) / 2);
     overflow: hidden;
-    background:
-      radial-gradient(ellipse at 62% -25%, #243b59, transparent 73%),
-      linear-gradient(180deg, #10192b, #19283d 72%, var(--paper));
+    background: linear-gradient(180deg, #10152e, #2a3263 62%, #192339 82%, var(--paper));
   }
 
   :global([data-theme='light']) .hero-banner {
     background: linear-gradient(180deg, #9cc5e6, #d6eaf8 76%, var(--paper));
+  }
+
+  .night-sky {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 12% 22%, #f6dfa9 0.8px, transparent 1.4px),
+      radial-gradient(circle at 27% 45%, #c5ccff 1px, transparent 1.5px),
+      radial-gradient(circle at 39% 15%, #e8eaff 0.8px, transparent 1.4px),
+      radial-gradient(circle at 55% 32%, #f6dfa9 1px, transparent 1.5px),
+      radial-gradient(circle at 83% 12%, #dddfff 0.9px, transparent 1.5px),
+      radial-gradient(circle at 92% 38%, #e8eaff 0.8px, transparent 1.4px),
+      radial-gradient(ellipse 22% 57% at var(--moon-x) var(--moon-y), #6165a366, transparent);
+  }
+
+  .moon {
+    position: absolute;
+    top: var(--moon-y);
+    left: var(--moon-x);
+    width: clamp(2rem, 4.5vw, 4rem);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background:
+      linear-gradient(#f1d8ac 0 0) 34% 34% / 22% 15% no-repeat,
+      linear-gradient(#e8c898 0 0) 73% 64% / 16% 18% no-repeat,
+      linear-gradient(#f1d8ac 0 0) 40% 78% / 12% 10% no-repeat,
+      linear-gradient(#fff2d5 58%, #f6ddb2 58%);
+    clip-path: polygon(
+      30% 0, 70% 0, 70% 10%, 80% 10%, 80% 20%, 90% 20%, 90% 30%, 100% 30%,
+      100% 70%, 90% 70%, 90% 80%, 80% 80%, 80% 90%, 70% 90%, 70% 100%, 30% 100%,
+      30% 90%, 20% 90%, 20% 80%, 10% 80%, 10% 70%, 0 70%, 0 30%, 10% 30%, 10% 20%,
+      20% 20%, 20% 10%, 30% 10%
+    );
+  }
+
+  :global([data-theme='light']) .night-sky {
+    display: none;
   }
 
   .hero-banner::after {
@@ -32,7 +70,7 @@
     height: var(--tile-height);
     background-repeat: repeat-x;
     background-size: var(--tile-width) var(--tile-height);
-    filter: brightness(var(--night-brightness)) sepia(0.35) hue-rotate(165deg) saturate(1.7);
+    filter: brightness(var(--night-brightness)) sepia(0.55) hue-rotate(189deg) saturate(2.6);
     image-rendering: pixelated;
   }
 
@@ -45,7 +83,7 @@
     --tile-height: calc(var(--tile-width) * 28 / 240);
     --start: -7rem;
     --drift-duration: 180s;
-    --night-brightness: 0.28;
+    --night-brightness: 0.38;
     top: 11%;
     background-image: url('../assets/pixel-clouds-far.png');
     background-position-x: var(--start);
@@ -56,7 +94,7 @@
     --tile-height: calc(var(--tile-width) * 53 / 280);
     --start: -12rem;
     --drift-duration: 128s;
-    --night-brightness: 0.36;
+    --night-brightness: 0.53;
     bottom: 4%;
     background-image: url('../assets/pixel-clouds-near.png');
     background-position-x: var(--start);
