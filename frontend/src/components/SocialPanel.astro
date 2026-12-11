@@ -281,7 +281,7 @@ const followerLabel = typeof followers === 'number'
     border: 1px solid var(--line);
     border-radius: 0.5rem;
     background: var(--surface);
-    box-shadow: 0 8px 28px rgb(0 0 0 / 35%);
+    box-shadow: var(--popover-shadow);
   }
 
   .mail-action:not([hidden]) {
@@ -304,8 +304,8 @@ const followerLabel = typeof followers === 'number'
     background: var(--accent-wash);
   }
 
-  .gmail { --provider-color: #ff7974; }
-  .outlook { --provider-color: #7abcf1; }
+  .gmail { --provider-color: var(--mail-gmail); }
+  .outlook { --provider-color: var(--mail-outlook); }
 
   .mail-action-icon {
     position: absolute;

@@ -6,6 +6,7 @@ import SelectedWork from '../components/SelectedWork.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SocialPanel from '../components/SocialPanel.astro';
 import TechStack from '../components/TechStack.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { contributions, profile } from '../data/portfolio';
 import '../styles/site.css';
 ---
@@ -16,6 +17,47 @@ import '../styles/site.css';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={profile.intro} />
     <meta name="theme-color" content="#101114" />
+    <script is:inline>
+      const themePreferenceKey = 'portfolio-theme';
+      const themeRoot = document.documentElement;
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(theme) {
+        themeRoot.dataset.theme = theme;
+        themeColor.content = theme === 'light' ? '#f6f8fa' : '#101114';
+      }
+
+      try {
+        applyTheme(localStorage.getItem(themePreferenceKey) === 'light' ? 'light' : 'dark');
+      } catch {
+        applyTheme('dark');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.querySelector('[data-theme-toggle]');
+        if (!toggle) return;
+
+        function updateToggle() {
+          const light = themeRoot.dataset.theme === 'light';
+          toggle.setAttribute('aria-pressed', String(light));
+          toggle.title = light ? 'Switch to dark mode' : 'Switch to light mode';
+        }
+
+        toggle.addEventListener('click', () => {
+          const theme = themeRoot.dataset.theme === 'light' ? 'dark' : 'light';
+          applyTheme(theme);
+          updateToggle();
+          try {
+            localStorage.setItem(themePreferenceKey, theme);
+          } catch {
+            // The toggle still works when storage is unavailable.
+          }
+        });
+
+        updateToggle();
+        toggle.hidden = false;
+      });
+    </script>
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -26,6 +68,7 @@ import '../styles/site.css';
     <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="home">
         <div class="hero-banner" aria-hidden="true"></div>
+        <ThemeToggle />
         <Image
           class="portrait"
           src={headshot}
