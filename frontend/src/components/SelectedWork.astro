@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../data/portfolio';
+import { projects } from '../data/projects';
+---
+<section id="work" aria-labelledby="work-heading">
+  <h2 id="work-heading" class="section-heading">Selected Work</h2>
+  <ul class="work-list" role="list">
+    {projects.map(({ name, description, source, action, role, image }) => (
+      <li class:list={['project', { 'has-image': image }]}>
+        <div>
+          <h3>{name}</h3>
+          <p class="project-description">{description}</p>
+          {role && (
+            <p class="project-role">
+              {role.description} <a href={role.href}>See the benchmark PR</a>
+            </p>
+          )}
+          <div class="project-links">
+            <a href={source} aria-label={`Source for ${name}`}>
+              Source <span aria-hidden="true">↗</span>
+            </a>
+            {action && (
+              <a href={action.href} aria-label={`${action.label} · ${name}`}>
+                {action.label} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+        {image && (
+          <Image
+            class="project-image"
+            src={image.src}
+            alt={image.alt}
+            widths={[256, 480, 640]}
+            sizes="(min-width: 38rem) 14rem, (min-width: 22rem) 18rem, 85vw"
+            format="webp"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+      </li>
+    ))}
+  </ul>
+  <a class="button more-projects" href={`${profile.github}?tab=repositories`}>
+    Show more<span class="visually-hidden"> projects on GitHub</span>
+    <span class="button-arrow" aria-hidden="true">↗</span>
+  </a>
+</section>
+
+<style>
+  .work-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.9rem 0 0;
+  }
+
+  .project {
+    display: grid;
+    gap: 0.85rem 1.5rem;
+    padding-block: 1.05rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .project h3 {
+    font-size: 1.15rem;
+    letter-spacing: -0.015em;
+  }
+
+  .project-description,
+  .project-role {
+    max-width: 54ch;
+    margin-top: 0.45rem;
+    color: var(--muted);
+  }
+
+  .project-role {
+    font-size: 0.85rem;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    margin-top: 0.3rem;
+  }
+
+  .project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    font-size: 0.85rem;
+    font-weight: 550;
+  }
+
+  .project-image {
+    display: block;
+    align-self: start;
+    width: 100%;
+    max-width: 18rem;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+  }
+
+  .more-projects {
+    margin-top: 0.25rem;
+  }
+
+  @media (min-width: 38rem) {
+    .has-image {
+      grid-template-columns: minmax(0, 1fr) 14rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project-links a span { transition: transform 150ms ease; }
+    .project-links a:is(:hover, :focus-visible) span { transform: translate(2px, -1px); }
+  }
+</style>

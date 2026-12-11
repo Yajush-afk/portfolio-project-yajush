@@ -1,0 +1,433 @@
+---
+import { profile, profileLinks } from '../data/portfolio';
+import xStats from '../data/x-followers.json';
+import { readPublicFollowerCount } from '../lib/x-followers';
+import BookCallButton from './BookCallButton.astro';
+import MailProviderIcon from './MailProviderIcon.astro';
+import SocialIcon from './SocialIcon.astro';
+
+const email = profile.email;
+const subject = 'Reaching out from your portfolio';
+const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+const bookingUrl = profile.bookingUrl;
+const bookCall = bookingUrl ?? `mailto:${email}?subject=${encodeURIComponent('Request a call')}`;
+const gmail = new URL('https://mail.google.com/mail/');
+gmail.search = new URLSearchParams({ view: 'cm', fs: '1', to: email, su: subject }).toString();
+const outlook = new URL('https://outlook.office.com/mail/deeplink/compose');
+outlook.search = new URLSearchParams({ to: email, subject }).toString();
+const { resume } = profile;
+const followers = (await readPublicFollowerCount(profile.xUsername).catch(() => null)) ?? xStats.followers;
+const followerLabel = typeof followers === 'number'
+  ? `${new Intl.NumberFormat('en').format(followers)} ${followers === 1 ? 'Follower' : 'Followers'}`
+  : null;
+---
+<div class="social-panel" data-social-panel>
+  <nav aria-label="Social and contact links">
+    {profileLinks.map(({ label, href, icon }) => {
+      const showCount = icon === 'x' && followerLabel;
+      const isGitHub = icon === 'github';
+      return (
+        <a
+          class:list={['button', { 'x-follow-button': showCount }]}
+          href={href}
+          target="_blank"
+          rel="noopener"
+          aria-label={showCount || isGitHub ? label : undefined}
+          aria-describedby={showCount ? 'x-follower-count' : undefined}
+          data-github-contributions={isGitHub ? '' : undefined}
+        >
+          {isGitHub ? (
+            <>
+              <span class="button-label" aria-hidden="true"><SocialIcon name={icon} /> {label}</span>
+              <span class="button-alternate github-count" data-github-count aria-hidden="true"></span>
+            </>
+          ) : (
+            <>
+              <SocialIcon name={icon} />
+              {showCount ? (
+                <span class="x-labels">
+                  <span aria-hidden="true">{label}</span>
+                  <span id="x-follower-count">{followerLabel}</span>
+                </span>
+              ) : label}
+            </>
+          )}
+        </a>
+      );
+    })}
+
+    <details class="email-menu" data-email-menu>
+      <summary class="button">
+        <SocialIcon name="email" />
+        <span data-email-label>Email</span>
+        <span class="chevron"><SocialIcon name="chevron" /></span>
+      </summary>
+      <div class="email-options" data-email-options>
+        <button class="mail-action" type="button" data-copy-email={email} aria-label="Copy email address" hidden>
+          <span class="mail-action-icon" aria-hidden="true"><SocialIcon name="copy" /></span>
+          <span class="mail-action-label" aria-hidden="true">Copy</span>
+        </button>
+        <a class="mail-action gmail" href={gmail.href} target="_blank" rel="noopener" aria-label="Open in Gmail">
+          <span class="mail-action-icon" aria-hidden="true">
+            <MailProviderIcon provider="gmail" />
+            <img class="mail-app-logo" src="/icons/gmail-color.svg" alt="" width="22" height="22" />
+          </span>
+          <span class="mail-action-label" aria-hidden="true">Open in <strong>Gmail</strong></span>
+        </a>
+        <a class="mail-action outlook" href={outlook.href} target="_blank" rel="noopener" aria-label="Open in Outlook">
+          <span class="mail-action-icon" aria-hidden="true">
+            <MailProviderIcon provider="outlook" />
+            <img class="mail-app-logo" src="/icons/outlook-color.svg" alt="" width="22" height="22" />
+          </span>
+          <span class="mail-action-label" aria-hidden="true">Open in <strong>Outlook</strong></span>
+        </a>
+        <a class="mail-action" href={mailto} aria-label="Open in mail app">
+          <span class="mail-action-icon" aria-hidden="true"><SocialIcon name="email" /></span>
+          <span class="mail-action-label" aria-hidden="true">Open in mail app</span>
+        </a>
+      </div>
+    </details>
+
+    <BookCallButton href={bookCall} opensCalendar={Boolean(bookingUrl)} />
+
+    {resume ? (
+      <a class="button resume-button" href={resume.url} aria-label="Resume" aria-haspopup="dialog" data-resume-trigger>
+        <span class="button-label" aria-hidden="true"><SocialIcon name="resume" /> Resume</span>
+        <span class="button-alternate" aria-hidden="true"><SocialIcon name="briefcase" /> Hire me?</span>
+      </a>
+    ) : (
+      <button class="button" type="button" disabled title="Résumé not available yet">
+        <SocialIcon name="resume" />
+        Resume
+      </button>
+    )}
+  </nav>
+
+  <span class="visually-hidden" role="status" data-email-status></span>
+
+  {resume && (
+    <dialog class="resume-dialog" aria-labelledby="resume-heading" data-resume-dialog>
+      <div class="resume-header">
+        <h2 id="resume-heading">Resume</h2>
+        <div class="resume-actions">
+          <a href={resume.url} target="_blank" rel="noopener">Open separately</a>
+          <form method="dialog">
+            <button class="button" type="submit">Close</button>
+          </form>
+        </div>
+      </div>
+      <iframe data-preview-url={resume.previewUrl ?? resume.url} title="Résumé preview"></iframe>
+    </dialog>
+  )}
+</div>
+
+<script>
+  import { initializeBookingButton } from '../lib/booking-button';
+  import { initializeSocialPanel } from '../lib/social-panel';
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-cal-booking]').forEach(initializeBookingButton);
+  document.querySelectorAll<HTMLElement>('[data-social-panel]').forEach(initializeSocialPanel);
+</script>
+
+<style>
+  .social-panel {
+    --social-control-height: 2.75rem;
+    --social-control-width: 8.25rem;
+    --social-control-radius: 0.6rem;
+    --social-control-text: #f8f7f9;
+    --social-control-border: #34343a;
+    --social-control-hover-border: #505057;
+    --social-control-bg: linear-gradient(180deg, #29292e, #141416 70%, #0c0c0e);
+    --social-control-hover-bg: linear-gradient(180deg, #37373d, #202024 70%, #141417);
+    --social-control-active-bg: linear-gradient(180deg, #0a0a0c, #202024);
+    --social-control-shadow: inset 0 1px 0 rgb(255 255 255 / 11%), 0 2px 5px rgb(0 0 0 / 16%);
+    margin-top: 1.4rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: flex-start;
+  }
+
+  .button {
+    min-height: var(--social-control-height);
+    border-radius: var(--social-control-radius);
+    padding-inline: 0.7rem;
+    font-family: inherit;
+    line-height: 1.2;
+    background: transparent;
+  }
+
+  nav .button {
+    width: var(--social-control-width);
+    padding-inline: 0.6rem;
+    background: var(--social-control-bg);
+    border-color: var(--social-control-border);
+    box-shadow: var(--social-control-shadow);
+    color: var(--social-control-text);
+  }
+
+  nav .button:not(:disabled):is(:hover, :focus-visible),
+  .email-menu[open] summary {
+    background: var(--social-control-hover-bg);
+    border-color: var(--social-control-hover-border);
+  }
+
+  nav .button:active:not(:disabled) {
+    background: var(--social-control-active-bg);
+  }
+
+  .button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  nav .button:disabled:hover {
+    border-color: var(--social-control-border);
+    background: var(--social-control-bg);
+  }
+
+  .x-labels {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .x-labels > span { grid-area: 1 / 1; }
+  #x-follower-count { opacity: 0; transform: translateY(0.2rem); }
+  .x-follow-button:is(:hover, :focus-visible) .x-labels > span:first-child {
+    opacity: 0;
+    transform: translateY(-0.2rem);
+  }
+  .x-follow-button:is(:hover, :focus-visible) #x-follower-count {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  :is([data-github-contributions], .resume-button) { position: relative; }
+
+  .button-label, .button-alternate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .button-alternate {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(0.25rem);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .github-count {
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :is([data-github-count-ready], .resume-button):is(:hover, :focus-visible) .button-label {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+
+  :is([data-github-count-ready], .resume-button):is(:hover, :focus-visible) .button-alternate {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .email-menu {
+    position: relative;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .chevron {
+    display: inline-flex;
+    opacity: 0.65;
+  }
+
+  .chevron :global(svg) {
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+
+  .email-menu[open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .email-options {
+    position: absolute;
+    z-index: 4;
+    top: calc(100% + 0.35rem);
+    left: var(--menu-shift, 0px);
+    display: grid;
+    width: min(11.25rem, calc(100vw - 1rem));
+    gap: 0.2rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    box-shadow: var(--popover-shadow);
+  }
+
+  .mail-action:not([hidden]) {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: var(--social-control-height);
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--provider-color, var(--ink));
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mail-action:is(:hover, :focus-visible) {
+    background: var(--accent-wash);
+  }
+
+  .gmail { --provider-color: var(--mail-gmail); }
+  .outlook { --provider-color: var(--mail-outlook); }
+
+  .mail-action-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    transform: translate(-50%, -50%);
+  }
+
+  .mail-app-logo {
+    position: absolute;
+    object-fit: contain;
+    opacity: 0;
+  }
+
+  .mail-action-label {
+    justify-self: start;
+    margin-inline-start: 2.65rem;
+    color: var(--ink);
+    font-size: 0.85rem;
+    opacity: 0;
+    transform: translateX(0.25rem);
+  }
+
+  .mail-action-label strong {
+    color: var(--provider-color);
+    font-weight: 650;
+  }
+
+  .mail-action:not([data-copy-email]):is(:hover, :focus-visible) .mail-action-icon {
+    left: 0.65rem;
+    transform: translate(0, -50%);
+  }
+
+  .mail-action:is(:hover, :focus-visible) .mail-action-label,
+  .mail-action:is(:hover, :focus-visible) .mail-app-logo {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  :is(.gmail, .outlook):is(:hover, :focus-visible) .mail-action-icon :global(svg) {
+    opacity: 0;
+  }
+
+  .mail-action[data-copy-email]:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  [data-copy-email] .mail-action-icon {
+    position: static;
+    flex: none;
+    transform: none;
+  }
+
+  [data-copy-email] .mail-action-label {
+    max-width: 0;
+    margin-inline-start: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transform: none;
+  }
+
+  [data-copy-email]:is(:hover, :focus-visible) .mail-action-label {
+    max-width: 8rem;
+    margin-inline-start: 0.45rem;
+  }
+
+  .resume-dialog {
+    width: min(48rem, calc(100% - 2rem));
+    max-width: none;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .resume-dialog::backdrop {
+    background: rgb(0 0 0 / 65%);
+  }
+
+  .resume-header,
+  .resume-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .resume-header {
+    justify-content: space-between;
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .resume-dialog iframe {
+    display: block;
+    border: 0;
+    width: 100%;
+    height: min(72vh, 52rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chevron { transition: transform 150ms ease; }
+    .x-labels > span, .button-label, .button-alternate { transition: opacity 140ms ease, transform 180ms ease; }
+    .email-menu[open] .email-options { animation: email-menu-in 135ms ease-out; }
+    .mail-action-icon { transition: left 200ms ease, transform 200ms ease; }
+    .mail-action-icon :global(svg), .mail-app-logo { transition: opacity 160ms ease; }
+    .mail-action-label { transition: opacity 140ms ease, transform 180ms ease; }
+    .mail-action:is(:hover, :focus-visible) .mail-action-label { transition-delay: 35ms; }
+    [data-copy-email] .mail-action-label {
+      transition: max-width 180ms ease, margin-inline-start 180ms ease, opacity 140ms ease;
+    }
+
+    @keyframes email-menu-in {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>

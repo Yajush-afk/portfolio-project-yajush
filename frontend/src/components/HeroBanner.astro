@@ -1,0 +1,190 @@
+<div class="hero-banner" aria-hidden="true">
+  <div class="sky"><div class="sky-disc"></div></div>
+  <div class="clouds far"></div>
+  <div class="flock"><span></span><span></span><span></span></div>
+  <div class="clouds near"></div>
+</div>
+
+<style>
+  .hero-banner {
+    --sky-disc-x: 72%;
+    --sky-disc-y: 30%;
+    position: relative;
+    width: 100cqw;
+    height: var(--hero-banner-height);
+    margin-inline: calc((100% - 100cqw) / 2);
+    overflow: hidden;
+    background: linear-gradient(180deg, #10152e, #2a3263 62%, #192339 82%, var(--paper));
+  }
+
+  :global([data-theme='light']) .hero-banner {
+    background: linear-gradient(180deg, #9cc5e6, #d6eaf8 84%, var(--paper));
+  }
+
+  .sky {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 5% 37%, #a6aff1 0.7px, transparent 1.2px),
+      radial-gradient(circle at 8% 11%, #e8eaff 0.7px, transparent 1.2px),
+      radial-gradient(circle at 12% 22%, #f6dfa9 0.8px, transparent 1.4px),
+      radial-gradient(circle at 17% 53%, #a6aff1 0.8px, transparent 1.3px),
+      radial-gradient(circle at 20% 33%, #e8eaff 0.8px, transparent 1.3px),
+      radial-gradient(circle at 26% 14%, #a6aff1 0.8px, transparent 1.3px),
+      radial-gradient(circle at 27% 45%, #c5ccff 1px, transparent 1.5px),
+      radial-gradient(circle at 32% 28%, #dddfff 0.7px, transparent 1.3px),
+      radial-gradient(circle at 39% 15%, #e8eaff 0.8px, transparent 1.4px),
+      radial-gradient(circle at 42% 52%, #a6aff1 0.8px, transparent 1.3px),
+      radial-gradient(circle at 46% 38%, #c5ccff 0.7px, transparent 1.3px),
+      radial-gradient(circle at 51% 10%, #e8eaff 1px, transparent 1.5px),
+      radial-gradient(circle at 55% 32%, #f6dfa9 1px, transparent 1.5px),
+      radial-gradient(circle at 60% 47%, #a6aff1 0.8px, transparent 1.3px),
+      radial-gradient(circle at 64% 19%, #c5ccff 0.8px, transparent 1.3px),
+      radial-gradient(circle at 69% 52%, #dddfff 0.7px, transparent 1.2px),
+      radial-gradient(circle at 77% 42%, #c5ccff 0.8px, transparent 1.3px),
+      radial-gradient(circle at 83% 12%, #dddfff 0.9px, transparent 1.5px),
+      radial-gradient(circle at 86% 31%, #a6aff1 0.7px, transparent 1.2px),
+      radial-gradient(circle at 89% 53%, #c5ccff 0.7px, transparent 1.3px),
+      radial-gradient(circle at 92% 38%, #e8eaff 0.8px, transparent 1.4px),
+      radial-gradient(circle at 96% 20%, #c5ccff 0.7px, transparent 1.2px),
+      radial-gradient(ellipse 22% 57% at var(--sky-disc-x) var(--sky-disc-y), #6165a366, transparent);
+  }
+
+  .sky-disc {
+    position: absolute;
+    top: var(--sky-disc-y);
+    left: var(--sky-disc-x);
+    width: clamp(2rem, 4.5vw, 4rem);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background:
+      linear-gradient(#f1d8ac 0 0) 34% 34% / 22% 15% no-repeat,
+      linear-gradient(#e8c898 0 0) 73% 64% / 16% 18% no-repeat,
+      linear-gradient(#f1d8ac 0 0) 40% 78% / 12% 10% no-repeat,
+      linear-gradient(#fff2d5 58%, #f6ddb2 58%);
+    clip-path: polygon(
+      30% 0, 70% 0, 70% 10%, 80% 10%, 80% 20%, 90% 20%, 90% 30%, 100% 30%,
+      100% 70%, 90% 70%, 90% 80%, 80% 80%, 80% 90%, 70% 90%, 70% 100%, 30% 100%,
+      30% 90%, 20% 90%, 20% 80%, 10% 80%, 10% 70%, 0 70%, 0 30%, 10% 30%, 10% 20%,
+      20% 20%, 20% 10%, 30% 10%
+    );
+  }
+
+  :global([data-theme='light']) .sky {
+    background: radial-gradient(ellipse 19% 51% at var(--sky-disc-x) var(--sky-disc-y), #ffe8b780, transparent);
+  }
+
+  :global([data-theme='light']) .sky-disc {
+    background: linear-gradient(#fff3ba 54%, #ffdd8d 54% 82%, #f6c975 82%);
+  }
+
+  .hero-banner::after {
+    position: absolute;
+    inset: 82% 0 0;
+    background: linear-gradient(transparent, var(--paper));
+    content: '';
+  }
+
+  .clouds {
+    position: absolute;
+    inset-inline: 0;
+    height: var(--tile-height);
+    background-repeat: repeat-x;
+    background-size: var(--tile-width) var(--tile-height);
+    filter: brightness(var(--night-brightness)) sepia(0.55) hue-rotate(189deg) saturate(2.6);
+    image-rendering: pixelated;
+  }
+
+  :global([data-theme='light']) .clouds {
+    filter: none;
+  }
+
+  .far {
+    --tile-width: clamp(36rem, 66vw, 60rem);
+    --tile-height: calc(var(--tile-width) * 28 / 240);
+    --start: -7rem;
+    --drift-duration: 180s;
+    --night-brightness: 0.38;
+    top: 11%;
+    background-image: url('../assets/pixel-clouds-far.png');
+    background-position-x: var(--start);
+  }
+
+  .near {
+    --tile-width: clamp(42rem, 75vw, 70rem);
+    --tile-height: calc(var(--tile-width) * 53 / 280);
+    --start: -12rem;
+    --drift-duration: 128s;
+    --night-brightness: 0.53;
+    bottom: 4%;
+    background-image: url('../assets/pixel-clouds-near.png');
+    background-position-x: var(--start);
+  }
+
+  .flock {
+    display: none;
+  }
+
+  :global([data-theme='light']) .flock {
+    position: absolute;
+    top: 36%;
+    left: 42%;
+    display: block;
+    width: 4.25rem;
+    height: 1.1rem;
+  }
+
+  .flock span {
+    position: absolute;
+    width: 12px;
+    height: 6px;
+    background: #3c5368;
+    clip-path: polygon(
+      0 0, 17% 0, 17% 33%, 33% 33%, 33% 66%, 67% 66%, 67% 33%, 83% 33%,
+      83% 0, 100% 0, 100% 66%, 83% 66%, 83% 100%, 17% 100%, 17% 66%, 0 66%
+    );
+  }
+
+  .flock span:nth-child(2) {
+    top: 10px;
+    left: 24px;
+  }
+
+  .flock span:nth-child(3) {
+    top: 4px;
+    left: 51px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .clouds {
+      animation: drift var(--drift-duration) linear infinite;
+    }
+
+    :global([data-theme='light']) .flock {
+      left: 0;
+      animation: fly-west 38s linear -15s infinite;
+    }
+
+    .flock span {
+      animation: flap 0.9s steps(1) infinite;
+    }
+
+    .flock span:nth-child(2) { animation-delay: -0.3s; }
+    .flock span:nth-child(3) { animation-delay: -0.6s; }
+  }
+
+  @keyframes drift {
+    to { background-position-x: calc(var(--start) + var(--tile-width)); }
+  }
+
+  @keyframes fly-west {
+    from { transform: translateX(calc(100cqw + 1rem)); }
+    to { transform: translateX(calc(-100% - 1rem)); }
+  }
+
+  @keyframes flap {
+    30% { transform: scaleY(0.35); }
+    55% { transform: scaleY(-0.75); }
+    80% { transform: scaleY(0.35); }
+  }
+</style>
