@@ -31,7 +31,10 @@ The visible date range reflects the data served. Refresh the fallback snapshot f
 
 ## X follower count
 
-With the `X_BEARER_TOKEN` environment variable set, run `npm run update:x-followers`
-from `frontend/` to refresh the public follower count. The command saves only the
-count and check time. Hovering over or focusing the X button shows the last saved
-count. The website and normal builds do not call the X API.
+Astro reads the public X profile during the build and uses the saved count if the
+profile is unavailable or does not display an exact count. Hovering over or focusing
+the X button shows the count. Visitors' browsers make no request to X for the count.
+
+From `frontend/`, run `npm run update:x-followers` to refresh the fallback snapshot
+for free. The optional `npm run update:x-followers -- --api` uses `X_BEARER_TOKEN`
+and can incur X API usage charges. Both commands save only the count and check time.

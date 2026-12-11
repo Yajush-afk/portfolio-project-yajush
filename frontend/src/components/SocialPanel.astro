@@ -1,6 +1,7 @@
 ---
 import { profile, profileLinks } from '../data/portfolio';
 import xStats from '../data/x-followers.json';
+import { readPublicFollowerCount } from '../lib/x-followers';
 import BookCallButton from './BookCallButton.astro';
 import SocialIcon from './SocialIcon.astro';
 
@@ -14,8 +15,9 @@ gmail.search = new URLSearchParams({ view: 'cm', fs: '1', to: email, su: subject
 const outlook = new URL('https://outlook.office.com/mail/deeplink/compose');
 outlook.search = new URLSearchParams({ to: email, subject }).toString();
 const { resume } = profile;
-const followerLabel = typeof xStats.followers === 'number'
-  ? `${new Intl.NumberFormat('en').format(xStats.followers)} ${xStats.followers === 1 ? 'Follower' : 'Followers'}`
+const followers = (await readPublicFollowerCount(profile.xUsername).catch(() => null)) ?? xStats.followers;
+const followerLabel = typeof followers === 'number'
+  ? `${new Intl.NumberFormat('en').format(followers)} ${followers === 1 ? 'Follower' : 'Followers'}`
   : null;
 ---
 <div class="social-panel" data-social-panel>
