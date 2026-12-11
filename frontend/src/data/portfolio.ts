@@ -2,7 +2,6 @@ export const profile = {
   name: 'Yajush Srivastava',
   focus: 'Backend engineering and open source',
   intro: 'I build Python APIs and experiment with AI and local-first software.',
-  portrait: '/static/profile/headshot.png',
   email: 'yajush24606@gmail.com',
   github: 'https://github.com/Yajush-afk',
   education: 'B.Tech in Computer Science and Technology, MAIT (2024–2028)',

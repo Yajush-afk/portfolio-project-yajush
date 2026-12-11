@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import headshot from '../assets/headshot.png';
 import { contributions, profile, profileLinks, projects } from '../data/portfolio';
 import '../styles/site.css';
 
@@ -16,7 +18,7 @@ const email = `mailto:${profile.email}`;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a href="/">{profile.name}</a>
+      <a class="site-name" href="#home">Yajush<span class="visually-hidden"> · home</span></a>
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#open-source">Open Source</a>
@@ -26,22 +28,39 @@ const email = `mailto:${profile.email}`;
     </header>
 
     <main id="main" tabindex="-1">
-      <section aria-labelledby="home">
+      <section class="hero" aria-labelledby="home">
         <div class="hero-intro">
           <div>
             <h1 id="home">{profile.name}</h1>
-            <p>{profile.focus}</p>
-            <p>{profile.intro}</p>
+            <p class="hero-focus">{profile.focus}</p>
+            <p class="hero-bio">{profile.intro}</p>
           </div>
-          <img class="portrait" src={profile.portrait} alt="" width="1024" height="1024" />
+          <Image
+            class="portrait"
+            src={headshot}
+            alt=""
+            width={160}
+            height={160}
+            widths={[96, 160, 192, 320]}
+            sizes="(max-width: 34rem) 5rem, 10rem"
+            format="webp"
+            loading="eager"
+          />
         </div>
-        <nav class="profile-links" aria-label="Profile links">
-          {profileLinks.map(({ label, href }) => <a href={href}>{label}</a>)}
-          <a href={email}>Email</a>
-        </nav>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">
+            View work <span class="button-arrow" aria-hidden="true">↓</span>
+          </a>
+          <nav class="profile-links" aria-label="Profile links">
+            {profileLinks.map(({ label, href }) => <a class="button" href={href}>{label}</a>)}
+            <a class="button" href={email}>Email</a>
+          </nav>
+        </div>
         <section class="activity" aria-labelledby="activity-heading">
           <h2 id="activity-heading">GitHub activity</h2>
-          <p><a href={`${profile.github}#js-contribution-activity`}>View contribution activity on GitHub</a></p>
+          <a class="activity-link" href={`${profile.github}#js-contribution-activity`}>
+            View on GitHub <span class="button-arrow" aria-hidden="true">↗</span>
+          </a>
         </section>
       </section>
 
