@@ -3,6 +3,7 @@ import { profile, profileLinks } from '../data/portfolio';
 import xStats from '../data/x-followers.json';
 import { readPublicFollowerCount } from '../lib/x-followers';
 import BookCallButton from './BookCallButton.astro';
+import MailProviderIcon from './MailProviderIcon.astro';
 import SocialIcon from './SocialIcon.astro';
 
 const email = profile.email;
@@ -64,8 +65,17 @@ const followerLabel = typeof followers === 'number'
       <div class="email-options" data-email-options>
         <p class="email-address">{email}</p>
         <button type="button" data-copy-email={email} hidden>Copy email address</button>
-        <a href={gmail.href} target="_blank" rel="noopener">Open in Gmail</a>
-        <a href={outlook.href} target="_blank" rel="noopener">Open in Outlook</a>
+        <div class="mail-provider-row">
+          <span>Open in</span>
+          <a class="mail-provider gmail" href={gmail.href} target="_blank" rel="noopener" aria-label="Open in Gmail">
+            <MailProviderIcon provider="gmail" />
+            <span class="mail-tooltip" aria-hidden="true">Gmail</span>
+          </a>
+          <a class="mail-provider outlook" href={outlook.href} target="_blank" rel="noopener" aria-label="Open in Outlook">
+            <MailProviderIcon provider="outlook" />
+            <span class="mail-tooltip" aria-hidden="true">Outlook</span>
+          </a>
+        </div>
         <a href={mailto}>Open in mail app</a>
         <p class="email-error" data-email-error hidden>Couldn’t copy the address. You can select it above.</p>
       </div>
@@ -300,6 +310,50 @@ const followerLabel = typeof followers === 'number'
     background: var(--accent-wash);
   }
 
+  .mail-provider-row {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding-inline: 0.55rem;
+    color: var(--ink);
+    font-size: 0.85rem;
+  }
+
+  .mail-provider-row > span {
+    margin-inline-end: 0.25rem;
+  }
+
+  .mail-provider-row .mail-provider {
+    position: relative;
+    justify-content: center;
+    width: 2.5rem;
+    padding: 0;
+    color: var(--provider-color);
+  }
+
+  .gmail { --provider-color: #b72824; }
+  .outlook { --provider-color: #0067b8; }
+
+  .mail-tooltip {
+    position: absolute;
+    z-index: 1;
+    bottom: calc(100% + 0.25rem);
+    left: 50%;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .mail-provider:is(:hover, :focus-visible) .mail-tooltip {
+    visibility: visible;
+  }
+
   .resume-dialog {
     width: min(48rem, calc(100% - 2rem));
     max-width: none;
@@ -339,6 +393,13 @@ const followerLabel = typeof followers === 'number'
     .chevron { transition: transform 150ms ease; }
     .x-labels > span, .button-label, .button-alternate { transition: opacity 140ms ease, transform 180ms ease; }
     .email-menu[open] .email-options { animation: email-menu-in 135ms ease-out; }
+    .mail-provider:hover :global(svg) { animation: mail-icon-shake 230ms ease-out; }
+
+    @keyframes mail-icon-shake {
+      25% { transform: rotate(-7deg); }
+      50% { transform: rotate(5deg); }
+      75% { transform: rotate(-3deg); }
+    }
 
     @keyframes email-menu-in {
       from { opacity: 0; transform: translateY(-3px); }
