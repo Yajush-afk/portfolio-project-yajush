@@ -3,12 +3,11 @@ import { Image } from 'astro:assets';
 import headshot from '../assets/headshot.png';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import SelectedWork from '../components/SelectedWork.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import SocialPanel from '../components/SocialPanel.astro';
 import TechStack from '../components/TechStack.astro';
 import { contributions, profile } from '../data/portfolio';
 import '../styles/site.css';
-
-const email = `mailto:${profile.email}`;
 ---
 <!doctype html>
 <html lang="en">
@@ -66,15 +65,8 @@ const email = `mailto:${profile.email}`;
           ))}
         </ul>
       </section>
-
     </main>
 
-    <footer id="contact" class="site-footer" aria-labelledby="contact-heading">
-      <div>
-        <h2 id="contact-heading">Get in touch</h2>
-        <p>{profile.name}</p>
-      </div>
-      <a class="button" href={email}>{profile.email}</a>
-    </footer>
+    <SiteFooter />
   </body>
 </html>

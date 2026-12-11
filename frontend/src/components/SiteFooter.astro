@@ -1,0 +1,68 @@
+---
+import SocialIcon from './SocialIcon.astro';
+import { profile, profileLinks } from '../data/portfolio';
+
+const links = [
+  ...profileLinks,
+  { label: 'LinkedIn', href: profile.linkedin, icon: 'linkedin' },
+  { label: 'Email', href: `mailto:${profile.email}`, icon: 'email' },
+] as const;
+---
+
+<footer id="contact">
+  <p>© {new Date().getFullYear()} {profile.name}</p>
+  <nav aria-label="Footer links">
+    {links.map(({ href, icon, label }) => (
+      <a href={href} aria-label={label} title={label}>
+        <SocialIcon name={icon} />
+      </a>
+    ))}
+    {profile.resume && (
+      <a href={profile.resume.url} aria-label="Résumé" title="Résumé">
+        <SocialIcon name="resume" />
+      </a>
+    )}
+  </nav>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding-block: 1rem 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  a {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    color: inherit;
+  }
+
+  a:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    background: var(--accent-wash);
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a {
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+  }
+</style>

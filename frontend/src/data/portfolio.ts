@@ -22,6 +22,7 @@ export const profile = {
   githubUsername,
   xUsername,
   github: `https://github.com/${githubUsername}`,
+  linkedin: 'https://www.linkedin.com/in/yajush-sri/',
   education: 'B.Tech in Computer Science and Technology, Maharaja Agrasen Institute of Technology (2024–2028)',
 };
 
