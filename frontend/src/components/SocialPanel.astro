@@ -64,7 +64,9 @@ const followerLabel = typeof followers === 'number'
       </summary>
       <div class="email-options" data-email-options>
         <p class="email-address">{email}</p>
-        <button type="button" data-copy-email={email} hidden>Copy email address</button>
+        <button type="button" data-copy-email={email} hidden>
+          Copy email address <SocialIcon name="copy" />
+        </button>
         <div class="mail-provider-row">
           <span>Open in</span>
           <a class="mail-provider gmail" href={gmail.href} target="_blank" rel="noopener" aria-label="Open in Gmail">
@@ -76,7 +78,7 @@ const followerLabel = typeof followers === 'number'
             <span class="mail-tooltip" aria-hidden="true">Outlook</span>
           </a>
         </div>
-        <a href={mailto}>Open in mail app</a>
+        <a href={mailto}>Open in mail app <SocialIcon name="email" /></a>
         <p class="email-error" data-email-error hidden>Couldn’t copy the address. You can select it above.</p>
       </div>
     </details>
@@ -292,6 +294,7 @@ const followerLabel = typeof followers === 'number'
   .email-options button:not([hidden]) {
     display: flex;
     align-items: center;
+    gap: 0.45rem;
     min-height: 2.5rem;
     width: 100%;
     padding: 0.35rem 0.55rem;
