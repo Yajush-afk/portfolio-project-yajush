@@ -3,8 +3,8 @@ import { Image } from 'astro:assets';
 import headshot from '../assets/headshot.png';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import SelectedWork from '../components/SelectedWork.astro';
-import SocialIcon from '../components/SocialIcon.astro';
-import { contributions, profile, profileLinks } from '../data/portfolio';
+import SocialPanel from '../components/SocialPanel.astro';
+import { contributions, profile } from '../data/portfolio';
 import '../styles/site.css';
 
 const email = `mailto:${profile.email}`;
@@ -55,19 +55,7 @@ const email = `mailto:${profile.email}`;
             loading="eager"
           />
         </div>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#work">
-            View work <span class="button-arrow" aria-hidden="true">↓</span>
-          </a>
-          <nav class="profile-links" aria-label="Profile links">
-            {profileLinks.map(({ label, href, icon }) => (
-              <a class="button" href={href}>
-                <SocialIcon name={icon} />
-                {label}
-              </a>
-            ))}
-          </nav>
-        </div>
+        <SocialPanel />
         <GitHubActivity />
       </section>
 

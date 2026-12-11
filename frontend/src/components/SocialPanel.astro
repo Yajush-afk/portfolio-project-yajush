@@ -1,0 +1,242 @@
+---
+import { profile, profileLinks } from '../data/portfolio';
+import SocialIcon from './SocialIcon.astro';
+
+const email = profile.email;
+const subject = 'Reaching out from your portfolio';
+const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+const bookCall = `mailto:${email}?subject=${encodeURIComponent('Request a call')}`;
+const gmail = new URL('https://mail.google.com/mail/');
+gmail.search = new URLSearchParams({ view: 'cm', fs: '1', to: email, su: subject }).toString();
+const outlook = new URL('https://outlook.office.com/mail/deeplink/compose');
+outlook.search = new URLSearchParams({ to: email, subject }).toString();
+const { resume } = profile;
+---
+<div class="social-panel" data-social-panel>
+  <nav aria-label="Social and contact links">
+    {profileLinks.map(({ label, href, icon }) => (
+      <a class="button" href={href} target="_blank" rel="noopener">
+        <SocialIcon name={icon} />
+        {label}
+      </a>
+    ))}
+
+    <details class="email-menu" data-email-menu>
+      <summary class="button">
+        <SocialIcon name="email" />
+        <span data-email-label>Email</span>
+        <span class="chevron"><SocialIcon name="chevron" /></span>
+      </summary>
+      <div class="email-options" data-email-options>
+        <p class="email-address">{email}</p>
+        <button type="button" data-copy-email={email} hidden>Copy email address</button>
+        <a href={gmail.href} target="_blank" rel="noopener">Open in Gmail</a>
+        <a href={outlook.href} target="_blank" rel="noopener">Open in Outlook</a>
+        <a href={mailto}>Open in mail app</a>
+        <p class="email-error" data-email-error hidden>Couldn’t copy the address. You can select it above.</p>
+      </div>
+    </details>
+
+    <a class="button" href={bookCall} aria-label="Book a call by email">
+      <SocialIcon name="calendar" />
+      Book a call
+    </a>
+
+    {resume ? (
+      <a class="button" href={resume.url} aria-haspopup="dialog" data-resume-trigger>
+        <SocialIcon name="resume" />
+        Resume
+      </a>
+    ) : (
+      <button class="button" type="button" disabled title="Résumé not available yet">
+        <SocialIcon name="resume" />
+        Resume
+      </button>
+    )}
+  </nav>
+
+  <span class="visually-hidden" role="status" data-email-status></span>
+
+  {resume && (
+    <dialog class="resume-dialog" aria-labelledby="resume-heading" data-resume-dialog>
+      <div class="resume-header">
+        <h2 id="resume-heading">Resume</h2>
+        <div class="resume-actions">
+          <a href={resume.url} target="_blank" rel="noopener">Open separately</a>
+          <form method="dialog">
+            <button class="button" type="submit">Close</button>
+          </form>
+        </div>
+      </div>
+      <iframe data-preview-url={resume.previewUrl ?? resume.url} title="Résumé preview"></iframe>
+    </dialog>
+  )}
+</div>
+
+<script>
+  import { initializeSocialPanel } from '../lib/social-panel';
+
+  document.querySelectorAll<HTMLElement>('[data-social-panel]').forEach(initializeSocialPanel);
+</script>
+
+<style>
+  .social-panel {
+    margin-top: 1.4rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: flex-start;
+  }
+
+  .button {
+    min-height: 2.75rem;
+    padding-inline: 0.7rem;
+    font-family: inherit;
+    line-height: 1.2;
+    background: transparent;
+  }
+
+  .button:hover,
+  .button:focus-visible,
+  .email-menu[open] summary {
+    background: var(--accent-wash);
+  }
+
+  .button:active:not(:disabled) {
+    background: #d9e5ec;
+  }
+
+  .button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .button:disabled:hover {
+    border-color: var(--line);
+    background: transparent;
+  }
+
+  .email-menu {
+    position: relative;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .chevron {
+    display: inline-flex;
+    opacity: 0.65;
+  }
+
+  .chevron :global(svg) {
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+
+  .email-menu[open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .email-options {
+    position: absolute;
+    z-index: 4;
+    top: calc(100% + 0.35rem);
+    left: var(--menu-shift, 0px);
+    box-sizing: border-box;
+    min-width: min(14rem, calc(100vw - 1.5rem));
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--paper);
+    box-shadow: 0 6px 24px rgb(36 39 34 / 12%);
+  }
+
+  .email-address,
+  .email-error {
+    padding: 0.45rem 0.55rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  .email-address {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .email-options a,
+  .email-options button:not([hidden]) {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    width: 100%;
+    padding: 0.35rem 0.55rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.85rem;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .email-options :is(a, button):is(:hover, :focus-visible) {
+    background: var(--accent-wash);
+  }
+
+  .resume-dialog {
+    width: min(48rem, calc(100% - 2rem));
+    max-width: none;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .resume-dialog::backdrop {
+    background: rgb(36 39 34 / 55%);
+  }
+
+  .resume-header,
+  .resume-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .resume-header {
+    justify-content: space-between;
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .resume-dialog iframe {
+    display: block;
+    border: 0;
+    width: 100%;
+    height: min(72vh, 52rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chevron { transition: transform 150ms ease; }
+    .email-menu[open] .email-options { animation: email-menu-in 135ms ease-out; }
+
+    @keyframes email-menu-in {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
