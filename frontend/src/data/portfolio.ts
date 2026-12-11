@@ -5,12 +5,17 @@ interface ResumeLink {
   previewUrl?: string;
 }
 
+const resume: ResumeLink | null = {
+  url: 'https://drive.google.com/file/d/1J2axoUO-Y7ucw9c4-RtlG0GwdkP4pmSl/view?usp=sharing',
+  previewUrl: 'https://drive.google.com/file/d/1J2axoUO-Y7ucw9c4-RtlG0GwdkP4pmSl/preview',
+};
+
 export const profile = {
   name: 'Yajush Srivastava',
   focus: 'Backend engineering and open source',
   intro: 'I build Python APIs and experiment with AI and local-first software.',
   email: 'yajush24606@gmail.com',
-  resume: null as ResumeLink | null,
+  resume,
   githubUsername,
   github: `https://github.com/${githubUsername}`,
   education: 'B.Tech in Computer Science and Technology, Maharaja Agrasen Institute of Technology (2024–2028)',
