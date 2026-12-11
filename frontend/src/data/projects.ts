@@ -27,6 +27,15 @@ export const projects: Project[] = [
     },
   },
   {
+    name: 'PlayGroundAI',
+    description: 'Watch AI personas debate a prompt as it happens, then read the judge’s structured verdict.',
+    source: 'https://github.com/Yajush-afk/PlayGroundAI',
+    image: {
+      src: playground,
+      alt: 'The PlayGroundAI interface',
+    },
+  },
+  {
     name: 'CodePreFlight',
     description: 'A terminal tool for inspecting Git changes and reviewing a diff before you commit or merge.',
     source: 'https://github.com/Yajush-afk/CodePreFlight',
@@ -36,14 +45,5 @@ export const projects: Project[] = [
     name: 'Jutsu Battle',
     description: 'An offline desktop game that turns hand seals recognized through a webcam into battle moves.',
     source: 'https://github.com/Yajush-afk/jutsu-battle',
-  },
-  {
-    name: 'PlayGroundAI',
-    description: 'Watch AI personas debate a prompt as it happens, then read the judge’s structured verdict.',
-    source: 'https://github.com/Yajush-afk/PlayGroundAI',
-    image: {
-      src: playground,
-      alt: 'The PlayGroundAI interface',
-    },
   },
 ];
