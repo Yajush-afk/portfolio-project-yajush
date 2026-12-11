@@ -11,10 +11,11 @@ export const profile = {
 };
 
 export const profileLinks = [
-  { label: 'GitHub', href: profile.github },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yajush-sri/' },
-  { label: 'X', href: 'https://x.com/Yajush_who' },
-];
+  { label: 'GitHub', href: profile.github, icon: 'github' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yajush-sri/', icon: 'linkedin' },
+  { label: 'X', href: 'https://x.com/Yajush_who', icon: 'x' },
+  { label: 'Email', href: `mailto:${profile.email}`, icon: 'email' },
+] as const;
 
 export const contributions = [
   {
