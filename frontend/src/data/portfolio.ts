@@ -1,4 +1,5 @@
 const githubUsername = 'Yajush-afk';
+const xUsername = 'Yajush_who';
 const bookingUrl: string | null = 'https://cal.com/yajush-meets/intro-call';
 
 interface ResumeLink {
@@ -19,12 +20,13 @@ export const profile = {
   bookingUrl,
   resume,
   githubUsername,
+  xUsername,
   github: `https://github.com/${githubUsername}`,
   education: 'B.Tech in Computer Science and Technology, Maharaja Agrasen Institute of Technology (2024–2028)',
 };
 
 export const profileLinks = [
-  { label: 'Follow on X', href: 'https://x.com/Yajush_who', icon: 'x' },
+  { label: 'Follow on X', href: `https://x.com/${profile.xUsername}`, icon: 'x' },
   { label: 'GitHub', href: profile.github, icon: 'github' },
 ] as const;
 

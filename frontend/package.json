@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "update:github-activity": "node scripts/update-github-activity.ts"
+    "update:github-activity": "node scripts/update-github-activity.ts",
+    "update:x-followers": "node scripts/update-x-followers.ts"
   },
   "dependencies": {
     "@calcom/embed-snippet": "1.3.3",
