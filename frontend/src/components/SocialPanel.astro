@@ -1,5 +1,6 @@
 ---
 import { profile, profileLinks } from '../data/portfolio';
+import BookCallButton from './BookCallButton.astro';
 import SocialIcon from './SocialIcon.astro';
 
 const email = profile.email;
@@ -38,15 +39,7 @@ const { resume } = profile;
       </div>
     </details>
 
-    <a
-      class="button"
-      href={bookCall}
-      aria-label={bookingUrl ? undefined : 'Book a Call by email'}
-      data-cal-booking={bookingUrl ? '' : undefined}
-    >
-      <SocialIcon name="calendar" />
-      Book a Call
-    </a>
+    <BookCallButton href={bookCall} opensCalendar={Boolean(bookingUrl)} />
 
     {resume ? (
       <a class="button" href={resume.url} aria-haspopup="dialog" data-resume-trigger>
