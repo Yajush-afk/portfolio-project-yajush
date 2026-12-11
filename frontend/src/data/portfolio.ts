@@ -19,8 +19,14 @@ export const profileLinks = [
 export const contributions = [
   {
     name: 'OWASP Nest',
-    description: 'Improved contribution heatmaps and aligned reporting periods for projects and chapters.',
+    description: 'Improved the shared contribution heatmap and aligned date ranges across project and chapter reports.',
     href: 'https://github.com/OWASP/Nest/pull/5752',
-    linkLabel: 'View PR #5752',
+    linkLabel: 'Nest PR #5752',
+  },
+  {
+    name: 'Tracer Cloud · OpenSRE',
+    description: 'Fixed a crash in the status display when an integration returned an unexpected tool event.',
+    href: 'https://github.com/Tracer-Cloud/opensre/pull/1140',
+    linkLabel: 'OpenSRE PR #1140',
   },
 ];
