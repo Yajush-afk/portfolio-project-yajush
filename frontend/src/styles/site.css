@@ -105,6 +105,13 @@ h2 {
   font-size: 1.35rem;
 }
 
+.section-heading {
+  color: var(--ink);
+  font-size: clamp(2rem, 4.5vw, 2.375rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
 h3 {
   font-size: 1.05rem;
 }
@@ -147,26 +154,24 @@ main > section + section {
   --hero-banner-height: calc(var(--portrait-bottom) - var(--portrait-size) + var(--portrait-overlap));
 }
 
-.hero-focus {
-  margin-top: 0.55rem;
-  color: var(--accent-strong);
-  font-size: clamp(0.9rem, 2.5vw, 1.125rem);
-  font-weight: 550;
-}
-
 .hero-bio {
-  margin-top: 1.2rem;
+  margin-top: 0.75rem;
   color: var(--ink);
-  max-width: 52ch;
+  max-width: 66ch;
 }
 
-.hero-education,
+.hero-bio a {
+  color: inherit;
+  text-decoration-style: dotted;
+}
+
+.hero-role,
 .entry p {
   margin-top: 0.4rem;
   color: var(--muted);
 }
 
-.hero-education {
+.hero-role {
   font-size: 0.85rem;
 }
 
@@ -247,7 +252,6 @@ main > section + section {
   display: grid;
   gap: 1rem;
   padding-block: 0.85rem;
-  border-top: 1px solid var(--line);
 }
 
 .entry a {

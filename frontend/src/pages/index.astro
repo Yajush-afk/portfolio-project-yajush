@@ -82,9 +82,11 @@ import '../styles/site.css';
           loading="eager"
         />
         <h1 id="home">{profile.name}</h1>
-        <p class="hero-focus">{profile.focus}</p>
-        <p class="hero-bio">{profile.intro}</p>
-        <p class="hero-education">{profile.education}</p>
+        <p class="hero-role">{profile.role}</p>
+        <p class="hero-bio">
+          {profile.intro}{' '}
+          <a href={profile.x}>DM on X</a> for collab{profile.resume && <>, or checkout my <a href={profile.resume.url}>Resume</a></>}.
+        </p>
         <SocialPanel />
         <GitHubActivity />
       </section>
@@ -93,7 +95,7 @@ import '../styles/site.css';
       <TechStack />
 
       <section id="open-source" aria-labelledby="open-source-heading">
-        <h2 id="open-source-heading" class="section-heading">Open Source</h2>
+        <h2 id="open-source-heading" class="section-heading">Works to share</h2>
         <ul class="entries" role="list">
           {contributions.map(({ name, description, href, linkLabel }) => (
             <li class="entry">

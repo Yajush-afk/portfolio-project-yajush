@@ -4,7 +4,6 @@ import { profile, profileLinks } from '../data/portfolio';
 
 const links = [
   ...profileLinks,
-  { label: 'LinkedIn', href: profile.linkedin, icon: 'linkedin' },
   { label: 'Email', href: `mailto:${profile.email}`, icon: 'email' },
 ] as const;
 ---
@@ -33,7 +32,6 @@ const links = [
     justify-content: space-between;
     gap: 0.75rem 1.25rem;
     padding-block: 1rem 1.5rem;
-    border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 0.8rem;
   }

@@ -3,7 +3,8 @@
   "git": {
     "deploymentEnabled": {
       "main": false,
-      "revamp/astro-portfolio": false
+      "revamp/astro-portfolio": false,
+      "revamp/hero-and-socials": false
     }
   }
 }
