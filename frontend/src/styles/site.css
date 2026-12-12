@@ -157,7 +157,7 @@ main > section + section {
 .hero-bio {
   margin-top: 0.75rem;
   color: var(--ink);
-  max-width: 52ch;
+  max-width: 66ch;
 }
 
 .hero-role,
