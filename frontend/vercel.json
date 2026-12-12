@@ -4,7 +4,8 @@
     "deploymentEnabled": {
       "main": false,
       "revamp/astro-portfolio": false,
-      "revamp/hero-and-socials": false
+      "revamp/hero-and-socials": false,
+      "revamp/phase-4-music": false
     }
   }
 }

@@ -1,0 +1,212 @@
+---
+import { tracks } from '../data/music';
+
+const [firstTrack] = tracks;
+---
+
+<section aria-labelledby="on-repeat-heading" data-on-repeat>
+  <h2 id="on-repeat-heading" class="section-heading">On repeat</h2>
+
+  <div class="deck">
+    <span class="record" aria-hidden="true"></span>
+    <div class="track" aria-live="polite" aria-atomic="true">
+      <a data-track-link href={`https://open.spotify.com/track/${firstTrack.spotifyId}`} target="_blank" rel="noopener">{firstTrack.title}</a>
+      <span data-track-artist>{firstTrack.artist}</span>
+    </div>
+
+    <div class="controls" data-track-controls hidden>
+      <button type="button" data-track-step="-1" aria-label="Previous track" title="Previous track">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="M10.5 3.5 6 8l4.5 4.5" />
+        </svg>
+      </button>
+      <button type="button" class="player-toggle" data-player-toggle aria-label="Spotify player" aria-controls="spotify-player" aria-expanded="false" title="Open Spotify player">
+        <svg class="play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="M5 3.5v9l7-4.5z" fill="currentColor" stroke="none" />
+        </svg>
+        <svg class="close" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="m4.5 4.5 7 7m0-7-7 7" />
+        </svg>
+      </button>
+      <button type="button" data-track-step="1" aria-label="Next track" title="Next track">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="M5.5 3.5 10 8l-4.5 4.5" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="spotify-player" data-spotify-player hidden></div>
+</section>
+
+<script>
+  import { tracks } from '../data/music';
+
+  for (const section of document.querySelectorAll('[data-on-repeat]')) {
+    const title = section.querySelector<HTMLAnchorElement>('[data-track-link]');
+    const artist = section.querySelector('[data-track-artist]');
+    const controls = section.querySelector<HTMLElement>('[data-track-controls]');
+    const toggle = section.querySelector<HTMLButtonElement>('[data-player-toggle]');
+    const player = section.querySelector<HTMLElement>('[data-spotify-player]');
+    if (!title || !artist || !controls || !toggle || !player) continue;
+
+    let selected = 0;
+    let isOpen = false;
+
+    const updatePlayer = () => {
+      player.hidden = !isOpen;
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.title = isOpen ? 'Close Spotify player' : 'Open Spotify player';
+
+      if (!isOpen) {
+        player.replaceChildren();
+        return;
+      }
+
+      const track = tracks[selected];
+      const frame = document.createElement('iframe');
+      frame.title = `${track.title} by ${track.artist} on Spotify`;
+      frame.height = '152';
+      frame.allow = 'encrypted-media; fullscreen; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.src = `https://open.spotify.com/embed/track/${track.spotifyId}`;
+      player.replaceChildren(frame);
+    };
+
+    toggle.addEventListener('click', () => {
+      isOpen = !isOpen;
+      updatePlayer();
+    });
+
+    for (const button of controls.querySelectorAll<HTMLButtonElement>('[data-track-step]')) {
+      const step = Number(button.dataset.trackStep);
+      button.addEventListener('click', () => {
+        selected = (selected + step + tracks.length) % tracks.length;
+        const track = tracks[selected];
+        title.textContent = track.title;
+        title.href = `https://open.spotify.com/track/${track.spotifyId}`;
+        artist.textContent = track.artist;
+        updatePlayer();
+      });
+    }
+
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .deck {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 0.85rem);
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    background: var(--surface);
+  }
+
+  .record {
+    position: relative;
+    width: 2.6rem;
+    aspect-ratio: 1;
+    flex: none;
+    border-radius: 0.4rem;
+    background: var(--accent-wash);
+  }
+
+  .record::before {
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, #171c2a 4%, transparent 5%),
+      radial-gradient(circle, var(--accent) 15%, transparent 16%),
+      repeating-radial-gradient(circle, #252933 0 2px, #333949 2px 3px);
+    content: '';
+  }
+
+  .track {
+    display: grid;
+    flex: 1 1 8rem;
+    min-width: 0;
+    gap: 0.15rem;
+    padding-inline-end: 0.2rem;
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .track a {
+    width: fit-content;
+    max-width: 100%;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .track a:hover { text-decoration: underline; }
+
+  .track span {
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .controls:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+  }
+
+  button {
+    display: grid;
+    width: 2.3rem;
+    height: 2.6rem;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  button svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  button:is(:hover, :focus-visible) {
+    background: var(--accent-wash);
+    color: var(--ink);
+  }
+
+  .player-toggle {
+    width: 2.6rem;
+    background: var(--accent-wash);
+    color: var(--accent-strong);
+  }
+
+  .player-toggle:is(:hover, :focus-visible, [aria-expanded='true']) {
+    background: var(--accent-active);
+    color: var(--accent-strong);
+  }
+
+  .close,
+  [aria-expanded='true'] .play { display: none; }
+  [aria-expanded='true'] .close { display: block; }
+
+  [data-spotify-player] { margin-top: 0.5rem; }
+
+  [data-spotify-player] :global(iframe) {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 0.5rem;
+  }
+</style>
