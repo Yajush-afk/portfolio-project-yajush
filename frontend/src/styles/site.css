@@ -160,6 +160,10 @@ main > section + section {
   max-width: 66ch;
 }
 
+.hero-bio a {
+  text-decoration-style: dotted;
+}
+
 .hero-role,
 .entry p {
   margin-top: 0.4rem;

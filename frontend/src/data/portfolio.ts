@@ -15,18 +15,19 @@ const resume: ResumeLink | null = {
 export const profile = {
   name: 'Yajush Srivastava',
   role: 'AI Engineer, OSS/ACC',
-  intro: 'I like building things, putting them out there, and fixing what breaks along the way. I’m currently studying Computer Science and Engineering at MAIT, Rohini (2024–28), and I contribute to open source in my spare time. I’m open to opportunities to build with others.',
+  intro: 'I like building things, shipping them, and fixing what breaks along the way. I’m currently studying Computer Science and Engineering at MAIT, Rohini (2024–28), and I actively contribute to open source software with my AI and Backend Skills. I’m open to opportunities to build with others.',
   email: 'yajush24606@gmail.com',
   bookingUrl,
   resume,
   githubUsername,
   xUsername,
+  x: `https://x.com/${xUsername}`,
   github: `https://github.com/${githubUsername}`,
   linkedin: 'https://www.linkedin.com/in/yajush-sri/',
 };
 
 export const profileLinks = [
-  { label: 'Follow on X', href: `https://x.com/${profile.xUsername}`, icon: 'x' },
+  { label: 'Follow on X', href: profile.x, icon: 'x' },
   { label: 'GitHub', href: profile.github, icon: 'github' },
 ] as const;
 

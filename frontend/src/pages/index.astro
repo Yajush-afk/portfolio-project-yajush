@@ -83,7 +83,10 @@ import '../styles/site.css';
         />
         <h1 id="home">{profile.name}</h1>
         <p class="hero-role">{profile.role}</p>
-        <p class="hero-bio">{profile.intro}</p>
+        <p class="hero-bio">
+          {profile.intro}{' '}
+          <a href={profile.x}>DM on X</a> for collab{profile.resume && <>, or checkout my <a href={profile.resume.url}>Resume</a></>}.
+        </p>
         <SocialPanel />
         <GitHubActivity />
       </section>
