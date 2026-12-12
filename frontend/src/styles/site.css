@@ -105,6 +105,13 @@ h2 {
   font-size: 1.35rem;
 }
 
+.section-heading {
+  color: var(--ink);
+  font-size: clamp(2rem, 4.5vw, 2.375rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
 h3 {
   font-size: 1.05rem;
 }

@@ -38,7 +38,7 @@ const cells = days.map(({ date, count, level }, index) => {
 ---
 <section class="activity" aria-labelledby="activity-heading" data-github-activity>
   <div class="activity-header">
-    <h2 id="activity-heading" class="section-heading">GitHub activity</h2>
+    <h2 id="activity-heading" class="section-heading">GitHub Activity</h2>
     <p id="activity-total">
       {firstDay ? `${numberFormat.format(total)} ${total === 1 ? 'contribution' : 'contributions'}` : 'Contribution data unavailable'}
     </p>
@@ -116,10 +116,6 @@ const cells = days.map(({ date, count, level }, index) => {
 
   .activity-header {
     margin-bottom: 0.8rem;
-  }
-
-  h2 {
-    font-size: 0.95rem;
   }
 
   .activity-header p,
