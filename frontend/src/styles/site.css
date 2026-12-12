@@ -154,26 +154,19 @@ main > section + section {
   --hero-banner-height: calc(var(--portrait-bottom) - var(--portrait-size) + var(--portrait-overlap));
 }
 
-.hero-focus {
-  margin-top: 0.55rem;
-  color: var(--accent-strong);
-  font-size: clamp(0.9rem, 2.5vw, 1.125rem);
-  font-weight: 550;
-}
-
 .hero-bio {
-  margin-top: 1.2rem;
+  margin-top: 0.75rem;
   color: var(--ink);
   max-width: 52ch;
 }
 
-.hero-education,
+.hero-role,
 .entry p {
   margin-top: 0.4rem;
   color: var(--muted);
 }
 
-.hero-education {
+.hero-role {
   font-size: 0.85rem;
 }
 

@@ -14,8 +14,8 @@ const resume: ResumeLink | null = {
 
 export const profile = {
   name: 'Yajush Srivastava',
-  focus: 'Backend engineering and open source',
-  intro: 'I build Python APIs and experiment with AI and local-first software.',
+  role: 'AI Engineer, OSS/ACC',
+  intro: 'I build AI tools and Python APIs, with a focus on local-first software. I’ve worked on making meeting summaries more reliable and contributed to open-source projects like OWASP Nest and OpenSRE.',
   email: 'yajush24606@gmail.com',
   bookingUrl,
   resume,
@@ -23,7 +23,6 @@ export const profile = {
   xUsername,
   github: `https://github.com/${githubUsername}`,
   linkedin: 'https://www.linkedin.com/in/yajush-sri/',
-  education: 'B.Tech in Computer Science and Technology, Maharaja Agrasen Institute of Technology (2024–2028)',
 };
 
 export const profileLinks = [
