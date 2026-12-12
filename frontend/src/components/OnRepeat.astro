@@ -1,0 +1,126 @@
+---
+import { tracks } from '../data/music';
+---
+
+<section aria-labelledby="on-repeat-heading">
+  <h2 id="on-repeat-heading" class="section-heading">On repeat</h2>
+  <ul role="list">
+    {tracks.map(({ title, artist, spotifyId }) => (
+      <li>
+        <details name="on-repeat-tracks" data-spotify-track>
+          <summary>
+            <span class="player-icon" aria-hidden="true">
+              <svg class="play" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+                <path d="M5 3.5v9l7-4.5z" />
+              </svg>
+              <svg class="close" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+                <path d="M4.5 7.25h7v1.5h-7z" />
+              </svg>
+            </span>
+            <span class="track-title">{title}</span>
+            <span class="track-artist">{artist}</span>
+          </summary>
+          <div class="track-player" data-spotify-player></div>
+          <a class="spotify-link" href={`https://open.spotify.com/track/${spotifyId}`} target="_blank" rel="noopener" aria-label={`Open ${title} on Spotify`}>Open on Spotify</a>
+          <template>
+            <iframe
+              width="100%"
+              height="152"
+              title={`${title} by ${artist} on Spotify`}
+              src={`https://open.spotify.com/embed/track/${spotifyId}`}
+              allow="encrypted-media; fullscreen; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </template>
+        </details>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  for (const track of document.querySelectorAll<HTMLDetailsElement>('[data-spotify-track]')) {
+    const player = track.querySelector('[data-spotify-player]');
+    const template = track.querySelector('template');
+    if (!player || !template) continue;
+
+    track.addEventListener('toggle', () => {
+      if (track.open) {
+        if (!player.firstChild) player.append(template.content.cloneNode(true));
+      } else {
+        player.replaceChildren();
+      }
+    });
+  }
+</script>
+
+<style>
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary:is(:hover, :focus-visible),
+  details[open] summary {
+    background: var(--accent-wash);
+  }
+
+  .player-icon {
+    display: grid;
+    width: 1.65rem;
+    height: 1.65rem;
+    flex: none;
+    place-items: center;
+    border-radius: 0.3rem;
+    background: var(--accent-wash);
+    color: var(--accent-strong);
+  }
+
+  .close,
+  details[open] .play { display: none; }
+  details[open] .close { display: block; }
+
+  .track-title { font-weight: 600; }
+
+  .track-artist {
+    margin-inline-start: auto;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: end;
+  }
+
+  .track-player:not(:empty) { margin-top: 0.5rem; }
+
+  iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 0.5rem;
+  }
+
+  .spotify-link {
+    display: inline-block;
+    margin: 0.35rem 0 0.2rem;
+    font-size: 0.8rem;
+  }
+</style>
