@@ -1,14 +1,15 @@
 export function initializeSocialPanel(panel: HTMLElement) {
   const github = panel.querySelector<HTMLElement>('[data-github-contributions]');
   const githubCount = github?.querySelector<HTMLElement>('[data-github-count]');
-  const activityTotal = document.getElementById('activity-total')?.textContent?.trim();
-  if (github && githubCount && activityTotal && /^[\d,]+ contributions?$/u.test(activityTotal)) {
-    githubCount.textContent = activityTotal;
+  const activityCount = document.getElementById('activity-total')?.textContent?.trim().match(/^([\d,]+) contributions?$/u)?.[1];
+  if (github && githubCount && activityCount) {
+    githubCount.textContent = activityCount;
     github.setAttribute('data-github-count-ready', '');
     github.setAttribute('aria-describedby', 'activity-total');
   }
 
   const menu = panel.querySelector<HTMLDetailsElement>('[data-email-menu]');
+  const row = menu?.closest('nav');
   const summary = menu?.querySelector('summary');
   const options = menu?.querySelector<HTMLElement>('[data-email-options]');
   const copy = menu?.querySelector<HTMLButtonElement>('[data-copy-email]');
@@ -21,11 +22,21 @@ export function initializeSocialPanel(panel: HTMLElement) {
 
     const fitMenu = () => {
       if (!menu.open) return;
-      options.style.removeProperty('--menu-shift');
-      const { left, right } = options.getBoundingClientRect();
+      const anchor = summary.getBoundingClientRect();
+      const rowBounds = row?.getBoundingClientRect();
+      if (rowBounds && (anchor.right <= rowBounds.left || anchor.left >= rowBounds.right)) {
+        menu.open = false;
+        return;
+      }
       const inset = 8;
-      const shift = left < inset ? inset - left : Math.min(0, window.innerWidth - inset - right);
-      options.style.setProperty('--menu-shift', `${shift}px`);
+      const gap = 6;
+      const left = Math.max(inset, Math.min(anchor.left, document.documentElement.clientWidth - options.offsetWidth - inset));
+      const below = anchor.bottom + gap;
+      const above = anchor.top - gap - options.offsetHeight;
+      const top = below + options.offsetHeight > window.innerHeight - inset && above >= inset ? above : below;
+      options.style.setProperty('--menu-left', `${left}px`);
+      options.style.setProperty('--menu-top', `${top}px`);
+      options.setAttribute('data-positioned', '');
     };
 
     const closeMenu = (returnFocus: boolean) => {
@@ -35,6 +46,7 @@ export function initializeSocialPanel(panel: HTMLElement) {
 
     menu.addEventListener('toggle', fitMenu);
     window.addEventListener('resize', fitMenu);
+    window.addEventListener('scroll', fitMenu, { capture: true, passive: true });
     document.addEventListener('pointerdown', (event) => {
       if (menu.open && event.target instanceof Node && !menu.contains(event.target)) closeMenu(false);
     });
@@ -51,6 +63,7 @@ export function initializeSocialPanel(panel: HTMLElement) {
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
       event.preventDefault();
       menu.open = true;
+      fitMenu();
       const choices = Array.from(options.querySelectorAll<HTMLElement>('a, button:not([hidden])'));
       const selected = choices.findIndex((choice) => choice === document.activeElement);
       const direction = event.key === 'ArrowDown' ? 1 : -1;

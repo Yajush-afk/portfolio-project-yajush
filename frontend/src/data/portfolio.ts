@@ -29,6 +29,7 @@ export const profile = {
 export const profileLinks = [
   { label: 'Follow on X', href: profile.x, icon: 'x' },
   { label: 'GitHub', href: profile.github, icon: 'github' },
+  { label: 'LinkedIn', href: profile.linkedin, icon: 'linkedin' },
 ] as const;
 
 export const contributions = [
