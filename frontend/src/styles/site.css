@@ -161,6 +161,7 @@ main > section + section {
 }
 
 .hero-bio a {
+  color: inherit;
   text-decoration-style: dotted;
 }
 
