@@ -15,7 +15,7 @@ const resume: ResumeLink | null = {
 export const profile = {
   name: 'Yajush Srivastava',
   role: 'AI Engineer, OSS/ACC',
-  intro: 'I’m studying Computer Science and Engineering at MAIT, Rohini (2024–28). Outside class, I’m usually building something, putting it out there, or fixing what broke after I shipped it. A lot of that happens in open source, and I’m open to opportunities to build with others.',
+  intro: 'I like building things, putting them out there, and fixing what breaks along the way. I’m currently studying Computer Science and Engineering at MAIT, Rohini (2024–28), and I contribute to open source in my spare time. I’m open to opportunities to build with others.',
   email: 'yajush24606@gmail.com',
   bookingUrl,
   resume,
